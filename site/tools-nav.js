@@ -34,7 +34,7 @@
       '#ystn b{display:block;font-size:14px}' +
       '#ystn small{display:block;font-size:11.5px;opacity:.75;margin-top:2px}' +
       '#ystn .ystn-tel{margin:12px 0 0;font-size:12.5px;color:#d9c9ad}' +
-      '#ystn .ystn-tel a{display:inline;background:none;padding:0;color:#C9A66B;font-weight:700}' +
+      '#ystn .ystn-tel a{display:inline;white-space:nowrap;background:none;padding:0;color:#C9A66B;font-weight:700}' +
       '@media (max-width:560px){#ystn .ystn-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}';
     document.head.appendChild(css);
 

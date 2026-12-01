@@ -218,7 +218,7 @@ ul.caveats { margin: 0; padding-left: 18px; display: flex; flex-direction: colum
   <header>
     <h1>주택 보유세 계산기</h1>
     <p>공시가격으로 올해 낼 재산세와 종합부동산세를 계산합니다. 2026년 9월 수정된 정부 세제개편안이 시행되면 내년(2027년) 세금이 얼마나 달라지는지도 함께 보여줍니다.</p>
-    <div class="basis"><b>기준</b>2026년 현행 지방세법·종합부동산세법 · 2026.9.1 수정 정부안(국회 심의 중)</div>
+    <div class="basis"><b>기준</b>2026년 현행 지방세법·종합부동산세법 · 2027년분은 2026.11.30 국회 재정경제기획위원회 통과안(정부안대로 의결, 본회의 의결 전)</div>
   </header>
 
   <!-- yonsei-brand:top:start -->
@@ -343,7 +343,7 @@ ul.caveats { margin: 0; padding-left: 18px; display: flex; flex-direction: colum
       <span><i style="background:var(--accent)"></i>종부세 등 (현행법)</span>
       <span><i style="background:repeating-linear-gradient(135deg,var(--accent) 0 4px,var(--accent-soft) 4px 6px)"></i>종부세 등 (개편안 추정)</span>
     </div>
-    <p class="note">공시가격은 올해와 같다고 가정했습니다. 작년 공시가격을 넣으면 세부담 상한을 반영한 금액과 상한이 없을 때의 금액을 함께 보여줍니다. 내년 계산에는 나이와 보유 기간을 1년씩 더하고, 실거주 1주택이면 거주 기간도 1년 더했습니다. 개편안은 정부가 공개한 항목만 반영한 추정치입니다.</p>
+    <p class="note">공시가격은 올해와 같다고 가정했습니다. 작년 공시가격을 넣으면 세부담 상한을 반영한 금액과 상한이 없을 때의 금액을 함께 보여줍니다. 내년 계산에는 나이와 보유 기간을 1년씩 더하고, 실거주 1주택이면 거주 기간도 1년 더했습니다. 개편안은 11.30 재경위 통과 내용 중 계산에 들어가는 항목을 반영한 추정치입니다.</p>
   </section>
 
   <section class="ref">
@@ -368,7 +368,7 @@ ul.caveats { margin: 0; padding-left: 18px; display: flex; flex-direction: colum
           <thead><tr><th>항목</th><th>2026 현행</th><th>2027 개편안*</th></tr></thead>
           <tbody>
             <tr><td class="k">기본공제 · 1주택 거주</td><td>12억</td><td>14억</td></tr>
-            <tr><td class="k">기본공제 · 1주택 비거주</td><td>12억</td><td>12억 (9.1 수정안)</td></tr>
+            <tr><td class="k">기본공제 · 1주택 비거주</td><td>12억</td><td>12억 (공시가 14억 이하는 비과세)</td></tr>
             <tr><td class="k">기본공제 · 다주택</td><td>9억</td><td>4억 + 5억 × 거주주택 비중</td></tr>
             <tr><td class="k">공정시장가액비율</td><td>60%</td><td>70%</td></tr>
             <tr><td class="k">1주택 세액공제 한도</td><td>없음 (최대 80%)</td><td>800만원 (최대 80%)</td></tr>
@@ -376,7 +376,7 @@ ul.caveats { margin: 0; padding-left: 18px; display: flex; flex-direction: colum
           </tbody>
         </table>
       </div>
-      <p class="note">* 국회 통과 전 정부안. '2027 개편안' 칸은 2주택 이하 기준이며, 3주택 이상은 12억원 초과 구간이 2.0~5.0%로 현행과 같습니다. 2028년부터는 주택 수 대신 주택가액 기준의 단일 세율표로 바뀌고, 3주택 이상·조정대상지역 다주택의 공정시장가액비율은 80%가 됩니다. 2028년 세율표(모든 주택 0.5~5.0% 단일 세율)도 발표됐지만, 이 계산기는 2027년까지만 계산합니다.</p>
+      <p class="note">* 2026.11.30 국회 재경위를 정부안대로 통과한 내용(본회의 의결 전). '2027 개편안' 칸은 2주택 이하 기준이며, 3주택 이상은 12억원 초과 구간이 2.0~5.0%로 현행과 같습니다. 2028년부터는 주택 수 대신 주택가액 기준의 단일 세율표로 바뀌고, 3주택 이상·조정대상지역 다주택의 공정시장가액비율은 80%가 됩니다. 2028년 세율표(모든 주택 0.5~5.0% 단일 세율)도 발표됐지만, 이 계산기는 2027년까지만 계산합니다.</p>
     </div>
     <div class="panel">
       <h2>재산세 (주택분)</h2>
@@ -410,12 +410,13 @@ ul.caveats { margin: 0; padding-left: 18px; display: flex; flex-direction: colum
     <h2>계산에서 빠진 것</h2>
     <ul class="caveats">
       <li>세부담 상한은 1주택에 한해, 작년 공시가격을 넣었을 때만 반영합니다. 재산세는 과세표준상한(직전 연도 과세표준에 올해 과세표준의 약 5%를 더한 금액까지)을, 종부세는 재산세와 종부세 합계가 전년의 150%를 넘지 않게 하는 세부담상한을 적용합니다. 전년 세액은 입력한 공시가격으로 다시 계산한 추정치라 실제 고지액과 차이가 날 수 있고, 다주택의 상한은 반영하지 않습니다.</li>
-      <li>부부 공동명의 1주택은 각자 9억원씩 공제받거나 1주택자 특례를 선택할 수 있습니다. 이 계산기는 단독명의 기준입니다.</li>
+      <li>부부 공동명의 1주택은 각자 9억원씩 공제받거나 1주택자 특례를 선택할 수 있습니다. 개정안은 신청하면 국세청이 두 방식을 비교해 세액이 적은 쪽으로 고지합니다. 이 계산기는 단독명의 기준입니다.</li>
+      <li>취학·근무 등 부득이한 사유로 실제 거주하지 못한 기간은 최대 4년까지 거주기간으로 인정됩니다(재경위에서 정부안 3년을 4년으로 늘림). 해당되면 그 기간을 거주 기간에 더해 넣으세요.</li>
       <li>종부세에서 빼주는 재산세는 법정 산식을 단순화해, 종부세 과세표준에 해당하는 재산세(최고세율 0.4% 구간)로 계산했습니다. 실제 고지액과 몇 만원 차이가 날 수 있습니다.</li>
       <li>상속주택, 일시적 2주택, 지방 저가주택처럼 주택 수에서 빠지는 특례와 임대주택 합산배제, 지역자원시설세는 다루지 않습니다.</li>
-      <li>2027년 1주택 세액공제는 정부안대로 거주공제(5년 20%, 10년 40%, 15년 50%)와 그 절반인 보유공제(10%, 20%, 25%) 중 큰 쪽에 나이 공제를 더하고, 공제액은 800만원까지로 계산했습니다.</li>
+      <li>2027년 1주택 세액공제는 개정안대로 거주공제(5년 20%, 10년 40%, 15년 50%)와 그 절반인 보유공제(10%, 20%, 25%) 중 큰 쪽에 나이 공제를 더하고, 공제액은 800만원까지로 계산했습니다.</li>
     </ul>
-    <p class="sources" style="margin-top:16px">참고: <a href="https://www.tfmedia.co.kr/news/article.html?no=206140" target="_blank" rel="noopener">조세금융신문 · 실거주 1주택 공제 14억</a> · <a href="https://www.tfmedia.co.kr/news/article.html?no=206906" target="_blank" rel="noopener">조세금융신문 · 9.1 수정안</a> · <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148941752" target="_blank" rel="noopener">정책브리핑 · 재산세 특례 유지</a> · <a href="https://www.tfmedia.co.kr/news/article.html?no=206759" target="_blank" rel="noopener">조세금융신문 · 특례세율 2029년 연장</a> · <a href="https://www.realtyprice.kr" target="_blank" rel="noopener">부동산 공시가격 알리미</a></p>
+    <p class="sources" style="margin-top:16px">참고: <a href="https://www.tfmedia.co.kr/news/article.html?no=206140" target="_blank" rel="noopener">조세금융신문 · 실거주 1주택 공제 14억</a> · <a href="https://www.tfmedia.co.kr/news/article.html?no=206906" target="_blank" rel="noopener">조세금융신문 · 9.1 수정안</a> · <a href="https://www.dt.co.kr/article/12098097" target="_blank" rel="noopener">디지털타임스 · 11.30 재경위 통과</a> · <a href="https://biz.heraldcorp.com/article/10954443" target="_blank" rel="noopener">헤럴드경제 · 재경위 통과</a> · <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148941752" target="_blank" rel="noopener">정책브리핑 · 재산세 특례 유지</a> · <a href="https://www.tfmedia.co.kr/news/article.html?no=206759" target="_blank" rel="noopener">조세금융신문 · 특례세율 2029년 연장</a> · <a href="https://www.realtyprice.kr" target="_blank" rel="noopener">부동산 공시가격 알리미</a></p>
   </section>
   <!-- yonsei-brand:bottom:start -->
   <section class="ys-map">
@@ -429,8 +430,8 @@ ul.caveats { margin: 0; padding-left: 18px; display: flex; flex-direction: colum
   <footer class="ys-notice">
     <b>유의사항 및 면책 고지</b>
     <ol>
-      <li>본 계산기는 2026년 현행 지방세법·종합부동산세법과 2026.9.1 수정 정부안(국회 심의 중)을 바탕으로 산출한 <b>참고용 추정치</b>이며, 법적 효력이 있는 고지 세액이 아닙니다.</li>
-      <li>실제 고지 세액은 세부담상한, 주택 수 특례, 합산배제 신고 여부 등에 따라 달라질 수 있으며, 2027년 수치는 국회 심의 결과에 따라 변경될 수 있습니다.</li>
+      <li>본 계산기는 2026년 현행 지방세법·종합부동산세법과 2026.11.30 국회 재경위 통과안(본회의 의결 전)을 바탕으로 산출한 <b>참고용 추정치</b>이며, 법적 효력이 있는 고지 세액이 아닙니다.</li>
+      <li>실제 고지 세액은 세부담상한, 주택 수 특례, 합산배제 신고 여부 등에 따라 달라질 수 있으며, 2027년 수치는 국회 본회의 의결과 시행령 개정에 따라 변경될 수 있습니다.</li>
       <li>계산 과정에서 시스템(인공지능 포함) 또는 사람에 의한 오류·누락이 발생할 수 있으며, 연세부동산중개법인은 계산 결과의 정확성·완전성·최신성을 보증하지 않습니다.</li>
       <li>중요한 의사결정에 활용하실 경우에는 반드시 세무사 등 전문가와 상담하시거나 <a href="https://www.wetax.go.kr" target="_blank" rel="noopener">위택스</a>·<a href="https://www.hometax.go.kr" target="_blank" rel="noopener">국세청 홈택스</a>에서 확인하시기 바랍니다.</li>
       <li>연세부동산중개법인은 고의 또는 중대한 과실이 있는 경우를 제외하고, 본 계산 결과의 이용 또는 이를 근거로 한 판단으로 발생한 손해에 대하여 법적 책임을 지지 않습니다.</li>
@@ -529,7 +530,9 @@ function compute(p, year, cap) {
     }
   }
   const fmv = reform ? .70 : .60;
-  const base = Math.max(0, Math.floor((sum - deduct) * fmv));
+  // 개정안: 1세대 1주택은 거주 여부와 관계없이 공시가격 14억원 이하면 과세하지 않음(비거주자도 14억 초과일 때만 12억 공제로 과세)
+  const underLine = reform && one && sum <= 14 * EOK;
+  const base = underLine ? 0 : Math.max(0, Math.floor((sum - deduct) * fmv));
   out.comp.push(["공시가격 합계", `${n}주택`, sum]);
   out.comp.push(["기본공제", dedLabel, -Math.min(deduct, sum), "sub"]);
   out.comp.push(["과세표준", `(합계 − 공제) × 공정시장가액비율 ${Math.round(fmv * 100)}%`, base, "strong"]);
@@ -538,14 +541,16 @@ function compute(p, year, cap) {
     out.chips.push(["good", "종부세 대상 아님"]);
     out.compTotal = 0;
     out.core = propTax;
-    out.notes.push(`공시가격 합계가 기본공제(${korean(deduct)}) 이하라 종부세가 없습니다.`);
+    out.notes.push(underLine && sum > deduct
+      ? "개정안은 1주택이면 거주 여부와 관계없이 공시가격 14억원 이하에 종부세를 매기지 않습니다."
+      : `공시가격 합계가 기본공제(${korean(deduct)}) 이하라 종부세가 없습니다.`);
     out.total = propTotal;
     return out;
   }
 
   const table = reform ? (n >= 3 ? COMP_3_27 : COMP_2_27) : (n >= 3 ? COMP_3 : COMP_2);
   const gross = progressive(base, table);
-  out.comp.push(["산출세액", `${n >= 3 ? "3주택 이상" : "2주택 이하"} 세율${reform ? " · 2027 정부안 세율" : ""}`, gross]);
+  out.comp.push(["산출세액", `${n >= 3 ? "3주택 이상" : "2주택 이하"} 세율${reform ? " · 2027 개정안 세율" : ""}`, gross]);
 
   // 재산세 중복분 공제: 종부세 과세표준분에 대한 재산세(0.4% 구간)를 실제 재산세 비율만큼
   const avgRatio = houses.reduce((a, h) => a + propertyTax(h.price, one).ratio * h.price, 0) / sum;
@@ -782,4 +787,5 @@ addHouse();
 render();
 </script>
 
+<script src="https://dorengs.github.io/apgujeong/tools-nav.js" defer></script>
 </body></html>

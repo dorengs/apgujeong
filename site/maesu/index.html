@@ -56,6 +56,9 @@ h1{margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(30px,5.
 .link{display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:5px 12px;border:1px solid var(--board-line);border-radius:999px;background:rgba(255,255,255,.07);color:var(--board-ink);font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap}
 .link:hover{background:rgba(255,255,255,.16)}
 .link svg{flex:none;width:15px;height:15px}
+.link.blog{background:#03C75A;border-color:#03C75A;color:#fff;font-weight:600}
+.link.yt{background:#FF0000;border-color:#FF0000;color:#fff;font-weight:600}
+.link.blog:hover,.link.yt:hover{filter:brightness(1.08)}
 
 .modes{display:flex;gap:6px;margin-top:18px}
 .mode{padding:10px 16px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;font-size:15px;cursor:pointer}
@@ -190,10 +193,10 @@ ol.steps li.alert::before{background:var(--up)}
     <div class="brand">
       <div class="brand-row">
       <nav class="links" aria-label="바로가기">
-        <a class="link" href="https://blog.naver.com/doreng"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 20v-3.6L15.1 5.3l3.6 3.6L7.6 20H4zM16.5 3.9l1.4-1.4a1.5 1.5 0 0 1 2.1 0l1.5 1.5a1.5 1.5 0 0 1 0 2.1l-1.4 1.4-3.6-3.6zM11 20l2-2h8v2H11z"/></svg>블로그</a>
-        <a class="link" href="https://www.youtube.com/c/%EB%A7%88%ED%8B%B0%EC%9D%B8%EB%B6%80%EB%8F%99%EC%82%B0TV"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM10 8.2v7.6l6.2-3.8z"/></svg>유튜브</a>
-        <a class="link" href="https://dorengs.github.io/apgujeong/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 20h18v2H3zM5 11h3v8H5zM10.5 6h3v13h-3zM16 13h3v6h-3z"/></svg>실거래</a>
-        <a class="link" href="https://dorengs.github.io/apgujeong/yangdose/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM8 5h8v4H8zM8 11h2v2H8zM11 11h2v2h-2zM14 11h2v2h-2zM8 14h2v2H8zM11 14h2v2h-2zM14 14h2v5h-2zM8 17h2v2H8zM11 17h2v2h-2z"/></svg>양도세</a>
+        <a class="link blog" href="https://blog.naver.com/doreng" aria-label="네이버 블로그 연세부동산중개법인"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 20v-3.6L15.1 5.3l3.6 3.6L7.6 20H4zM16.5 3.9l1.4-1.4a1.5 1.5 0 0 1 2.1 0l1.5 1.5a1.5 1.5 0 0 1 0 2.1l-1.4 1.4-3.6-3.6zM11 20l2-2h8v2H11z"/></svg>연세부동산중개법인</a>
+        <a class="link yt" aria-label="유튜브 압구정부동산리포트" href="https://www.youtube.com/c/%EB%A7%88%ED%8B%B0%EC%9D%B8%EB%B6%80%EB%8F%99%EC%82%B0TV"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM10 8.2v7.6l6.2-3.8z"/></svg>압구정부동산리포트</a>
+        <a class="link" href="https://dorengs.github.io/apgujeong/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 20h18v2H3zM5 11h3v8H5zM10.5 6h3v13h-3zM16 13h3v6h-3z"/></svg>실시간 실거래 전광판</a>
+        <a class="link" href="https://dorengs.github.io/apgujeong/yangdose/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM8 5h8v4H8zM8 11h2v2H8zM11 11h2v2h-2zM14 11h2v2h-2zM8 14h2v2H8zM11 14h2v2h-2zM14 14h2v5h-2zM8 17h2v2H8zM11 17h2v2h-2z"/></svg>양도세 계산기</a>
       </nav>
       <a class="call" href="tel:025423400" aria-label="문의전화 02-542-3400">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg>

@@ -2,7 +2,7 @@
 // 국토교통부 아파트 매매 실거래가 상세 자료(강남구 → 압구정동)를 받아 raw/rows.json 을 고치고 site/data.js 를 새로 만든다.
 // 서울부동산정보광장의 토지거래허가 내역(강남구)도 받아 압구정 1~6구역 지번만 raw/permits.json 에 모은다.
 // 사용법: MOLIT_KEY=인증키 node scripts/update.mjs [auto | 개월수 | all | build | permits]
-//   auto    : 평소 최근 3개월, 월요일(한국 시간)에는 최근 12개월
+//   auto    : 평소 최근 12개월, 월요일(한국 시간)에는 최근 24개월 (계약 몇 달 뒤에 늦게 공개되는 거래까지 잡기 위해)
 //   all     : 2006년 1월부터 전부
 //   build   : 받지 않고 raw/rows.json 으로 site/data.js 만 다시 만든다
 //   permits : 국토부 자료는 받지 않고 토지거래허가 내역만 받아 site/data.js 를 다시 만든다(인증키 필요 없음)
@@ -163,7 +163,7 @@ function monthsFor(mode) {
   const d0 = kstNow(); const list = [];
   const push = n => { for (let i = n - 1; i >= 0; i--) { const d = new Date(Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth() - i, 1)); list.push(d.getUTCFullYear() * 100 + d.getUTCMonth() + 1); } };
   if (mode === 'all' || S.rows.length < 5000) { for (let y = 2006, m = 1; y * 100 + m <= d0.getUTCFullYear() * 100 + d0.getUTCMonth() + 1;) { list.push(y * 100 + m); m++; if (m > 12) { m = 1; y++; } } return { list, full: true }; }
-  if (mode === 'auto') push(d0.getUTCDay() === 1 ? 12 : 3); else push(Math.max(1, Math.min(60, parseInt(mode, 10) || 3)));
+  if (mode === 'auto') push(d0.getUTCDay() === 1 ? 24 : 12); else push(Math.max(1, Math.min(60, parseInt(mode, 10) || 3)));
   return { list, full: false };
 }
 

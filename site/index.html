@@ -289,7 +289,8 @@ details[open] > .row-sum .chev{transform:rotate(-135deg)}
   <p class="foot-brand"><strong>압구정동 현대아파트 전문 연세부동산중개법인(주)</strong> · 문의전화 <a href="tel:025423400">02-542-3400</a></p>
 </footer>
 
-<script src="data.js"></script>
+<!-- 열 때마다 최신 자료를 받도록 주소 끝에 시각(분 단위)을 붙인다. 휴대폰·브라우저에 남은 예전 data.js를 쓰지 않게 하려는 것. -->
+<script>document.write('<script src="data.js?v=' + Math.floor(Date.now() / 60000) + '"><\/script>');</script>
 <script>
 (function () {
   var D = window.APG;

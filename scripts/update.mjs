@@ -96,7 +96,7 @@ function aggregate() {
     const v = g.v.slice().sort((a, b) => dt(a) - dt(b) || a.p - b.p);
     let mx = 0; v.forEach((r, idx) => { REC.set(r, idx > 0 && r.p > mx); if (r.p > mx) mx = r.p; });
     let hi = null; v.forEach(r => { if (!hi || r.p > hi.p || (r.p === hi.p && dt(r) >= dt(hi))) hi = r; });
-    const rec = v.slice(-5).reverse(); const c12 = v.filter(r => dt(r) >= cut).length;
+    const rec = v.slice(-10).reverse(); const c12 = v.filter(r => dt(r) >= cut).length;
     const line = [g.i, v.length, c12, g.nc, v.length ? v[0].y : '', hi ? T(hi) : '', rec.map(T).join(';'), Object.keys(g.dongs).sort((a, b) => a - b).join('.')].join('|');
     lines.push(line + '|#' + cs(line)); v.forEach(r => all.push([g.i, r]));
   });

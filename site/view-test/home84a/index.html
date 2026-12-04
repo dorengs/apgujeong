@@ -2,7 +2,6 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>84㎡A 이 집 안에서 보기</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -131,9 +130,9 @@ const FLOOR=[[912,935],[1280,935],[1280,1595],[1205,1595],[1205,1772],[960,1772]
 const BALC=R(1290,1150,1380,1385);
 const ROOMS=[['거실',1090,1640],['주방',815,1580],['식당',960,1470],['안방',1170,1270],['드레스룸',1060,990],['안방욕실',972,1160],['다용도실',1195,1090],['실외기실',1232,968],['욕실',628,1300],['현관',752,1300],['수납',838,1310],['침실2',415,1475],['침실3',595,1610],['발코니',1335,1270]].map(r=>({n:r[0],p:P(r[1],r[2])}));
 const RM={
- living:{n:'거실',p:P(1095,1650),cam:[P(1086,1517),P(1121,1772)],t:'두 면의 통창이 모서리 기둥을 사이에 두고 한강을 파노라마로 담는 84A의 거실. 기둥은 트래버틴으로 감싸고, 낮은 소파가 조망을 가리지 않아요.',tags:['트래버틴 모서리 기둥','월넛 월패널','바닥까지 내려오는 통창','로우 프로파일 부클레 소파','우물천장 간접조명 2700K']},
+ living:{n:'거실',p:P(1095,1650),cam:[P(1051,1578),P(1279,1481)],t:'북동쪽 모서리에 자리한 거실. 북쪽 통창으로 한강이, 동쪽 통창으로 강변 풍경이 이어지고 그 사이 기둥은 트래버틴으로 감쌌어요. 낮은 소파가 조망을 가리지 않아요.',tags:['트래버틴 모서리 기둥','월넛 월패널','바닥까지 내려오는 통창','로우 프로파일 부클레 소파','우물천장 간접조명 2700K']},
  kitchen:{n:'주방·식당',p:P(870,1560),cam:[P(800,1675),P(900,1400)],t:'키큰장 벽과 나란히 놓인 대형 아일랜드, 그 끝에서 이어지는 6인 다이닝. 손잡이 없는 수납과 흐르는 무늬의 석재 상판이 주방을 가구처럼 보이게 해요.',tags:['유럽 하이엔드 주방','규암 아일랜드 · 폭포수 마감','월넛 6인 식탁','대형 매트 슬랩 타일','빌트인 가전']},
- master:{n:'안방',p:P(1170,1275),cam:[P(1045,1350),P(1261,1214)],t:'5성급 호텔 스위트처럼 차분한 안방. 패브릭 헤드보드와 월넛 월패널 뒤로 붙박이장이 숨어 있고, 창밖으로 한강 야경이 걸려요.',tags:['패브릭 헤드보드 월','월넛 히든도어 수납','오크 원목마루','리넨 커튼','간접조명 위주']},
+ master:{n:'안방',p:P(1170,1275),cam:[P(1045,1350),P(1261,1214)],t:'5성급 호텔 스위트처럼 차분한 안방. 창이 북쪽 한강을 향해 있어 침대에서 한강 야경이 보이고, 월넛 월패널 뒤로 붙박이장이 숨어 있어요.',tags:['패브릭 헤드보드 월','월넛 히든도어 수납','오크 원목마루','리넨 커튼','간접조명 위주']},
  view:{n:'창밖 조망',p:P(1340,1480),cam:'v'},bed2:{n:'침실2',p:P(415,1475)},bed3:{n:'침실3',p:P(595,1600)},dress:{n:'드레스룸',p:P(1060,990)},bath:{n:'욕실',p:P(628,1300)},entry:{n:'현관',p:P(752,1300)}
 };
 const ORDER=['living','kitchen','master','view','bed2','bed3','dress','bath','entry'];
@@ -154,7 +153,8 @@ function draw(){
  walls.forEach(w=>{const b=w.box;if(w.k==='w')o.push(`<rect x="${b[0]}" y="${b[1]}" width="${b[2]-b[0]}" height="${b[3]-b[1]}" fill="var(--wall)"/>`);else if(w.k==='win')o.push(`<rect x="${b[0]}" y="${b[1]}" width="${b[2]-b[0]}" height="${b[3]-b[1]}" fill="var(--panel)" stroke="var(--wall)" stroke-width="1" vector-effect="non-scaling-stroke"/>`)});
  ORDER.forEach(k=>{const r=RM[k],on=k===cur,has=!!r.cam,rad=on?11/s:8/s;
   o.push(`<g class="hs" data-r="${k}" tabindex="0" role="button" aria-label="${esc(r.n)}${has?'':' (준비 중)'}"><circle cx="${r.p[0]}" cy="${r.p[1]}" r="${rad*2.6}" fill="transparent"/><circle cx="${r.p[0]}" cy="${r.p[1]}" r="${rad}" fill="${on?'var(--acc)':has?'var(--acc2)':'var(--panel)'}" stroke="${has?'var(--panel)':'var(--mute)'}" stroke-width="2" vector-effect="non-scaling-stroke"/>${on&&has?`<circle cx="${r.p[0]}" cy="${r.p[1]}" r="${rad}" fill="none" stroke="var(--acc)" stroke-width="2" vector-effect="non-scaling-stroke"><animate attributeName="r" from="${rad}" to="${rad*2.4}" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" from=".9" to="0" dur="1.8s" repeatCount="indefinite"/></circle>`:''}<text x="${r.p[0]}" y="${r.p[1]+rad+fs*1.1}" font-size="${fs}" text-anchor="middle" fill="${has?'var(--ink)':'var(--mute)'}" font-weight="${on?700:500}" paint-order="stroke" stroke="var(--floor)" stroke-width="${3/s}">${esc(r.n)}</text></g>`)});
- svg.innerHTML=o.join('');
+ o.push(`<g transform="translate(1600 2400)"><circle r="${26/s}" fill="var(--panel)" stroke="var(--stone)" vector-effect="non-scaling-stroke"/><g transform="rotate(78)"><path d="M0 ${-22/s}L${7/s} ${8/s}L0 ${3/s}L${-7/s} ${8/s}Z" fill="var(--acc)"/></g><text x="${Math.cos(-12*Math.PI/180)*40/s}" y="${Math.sin(-12*Math.PI/180)*40/s+fs*.35}" font-size="${fs}" font-weight="700" text-anchor="middle" fill="var(--acc)">N</text></g><text x="16900" y="3600" font-size="${fs*.9}" fill="var(--mute)" text-anchor="middle" transform="rotate(90 16900 3600)">북쪽 면 · 한강</text><text x="8150" y="${13802+fs*1.6}" font-size="${fs*.9}" fill="var(--mute)" text-anchor="middle">동쪽 면</text>`);
+svg.innerHTML=o.join('');
 }
 const UNITS={108:{fl:66,t:{low:5,mid:33,high:66}},109:{fl:49,t:{low:5,mid:25,high:49}}};
 let U={d:108,f:33,tier:'mid'};
@@ -164,8 +164,8 @@ U.tier=tierOf(U.d,U.f);
 function setTier(t){U.tier=t;const fl=UNITS[U.d].t[t];
  document.getElementById('unitTag').textContent=`${U.d}동 5호 · ${U.f&&tierOf(U.d,U.f)===t?U.f:fl}층 기준`;
  document.getElementById('viewImg').src=`photo_${U.d}_${t}.jpg`;
- RM.view.t=`${U.d}동 5호 ${fl}층에서 실제 창 방향(북쪽 한강)으로 바라본 조망이에요. 조망 시뮬레이터 화면이라 그래픽은 단순하지만 높이와 방향은 실제 배치 기준이에요.`;
- RM.view.tags=[t==='low'?'저층 · 정원과 강변도로':t==='mid'?'중층 · 한강이 넓게':'고층 · 한강 파노라마','북향(한강 쪽)','조망 시뮬레이터 화면'];
+ RM.view.t=`${U.d}동 5호 ${fl}층 거실 모서리에서 북동쪽으로 바라본 조망이에요. 왼쪽이 북쪽(한강), 오른쪽이 동쪽이에요. 조망 시뮬레이터 화면이라 그래픽은 단순하지만 높이와 방향은 실제 배치 기준이에요.`;
+ RM.view.tags=[t==='low'?'저층 · 정원과 강변도로':t==='mid'?'중층 · 한강이 넓게':'고층 · 한강 파노라마','북·동 두 면 개방','조망 시뮬레이터 화면'];
  document.querySelectorAll('#floors button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
  if(typeof setSkyView==='function')setSkyView();
  if(cur==='view')pick('view');
@@ -228,11 +228,11 @@ function furniture(){
  const bed=(w,d)=>{const g=new T.Group();bx(w+80,300,d,boucle,0,150,0,g);bx(w-40,220,d-120,mc('#f4f0e8',1),0,410,40,g);bx(w-40,40,d*.55,mc('#a8957d',1),0,540,d*.2,g);bx(w+200,1150,120,boucle,0,575,-d/2-30,g);bx(w*.4,140,380,mc('#faf7f2',1),-w*.22,590,-d/2+300,g);bx(w*.4,140,380,mc('#faf7f2',1),w*.22,590,-d/2+300,g);return g};
  const lamp=()=>{const g=new T.Group();bx(260,20,260,bronze,0,10,0,g);bx(20,1500,20,bronze,0,760,0,g);bx(380,30,380,mc('#3a2e24',.5),0,1520,0,g);const l=new T.PointLight(0xffd7a0,.5,4.5);l.position.set(0,1.4,0);g.add(l);return g};
  const slab=(w,d,m)=>{const g=new T.Group();const r=bx(w,12,d,m,0,6,0,g);r.castShadow=false;return g};
- at(slab(3000,2200,rug),12500,12250);
- at(sofa(2800,1000),12400,11050,0);
- at(table(1300,800,350,wal),12400,12300,0);
- const arm=new T.Group();bx(850,420,850,boucle,0,210,0,arm);bx(850,380,200,boucle,0,610,-325,arm);at(arm,14300,12350,70);
- at(lamp(),14600,13350);
+ at(slab(2400,3000,rug),14400,9200);
+ at(sofa(2800,1000),13200,9200,270);
+ at(table(1300,800,350,wal),14500,9200,270);
+ const arm=new T.Group();bx(850,420,850,boucle,0,210,0,arm);bx(850,380,200,boucle,0,610,-325,arm);at(arm,14200,12300,330);
+ at(lamp(),15900,7950);
  at(table(1800,900,750,wal),10850,8900);
  [[10400,8150,0],[11300,8150,0],[10400,9650,180],[11300,9650,180]].forEach(c=>at(chair(),c[0],c[1],c[2]));
  const pd=new T.Mesh(new T.SphereGeometry(.38,24,12),mc('#fff4e2',1,{emissive:0xffe2b8,emissiveIntensity:.9}));pd.scale.y=.28;pd.position.set(10.85,2.05,8.9);fur.add(pd);const pl=new T.PointLight(0xffd9a8,.6,5);pl.position.set(10.85,1.8,8.9);fur.add(pl);
@@ -255,7 +255,7 @@ function init3d(){
  const sun=new T.DirectionalLight(0xffc488,1.35);sun.position.set(30,9,30);sun.target.position.set(9,0,8);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0004;Object.assign(sun.shadow.camera,{left:-16,right:16,top:16,bottom:-16,near:1,far:90});scene.add(sun,sun.target);
  [[12.9,12],[10.5,9],[8.3,10.2],[14.2,5.5],[1.5,9.2],[4.5,10.5],[7.4,6.5],[9.6,6.5]].forEach(p=>{const l=new T.PointLight(0xffd2a0,.42,7,2);l.position.set(p[0],2.6,p[1]);scene.add(l)});
  window.__sky=new T.Mesh(new T.CylinderGeometry(55,55,48,72,1,true),new T.MeshBasicMaterial({map:TX.sky,side:T.BackSide,toneMapped:false}));__sky.position.set(8,-10,7);__sky.rotation.y=-.6;scene.add(__sky);
- window.__arc=new T.Mesh(new T.CylinderGeometry(40,40,56,64,1,true,-1.35,2.7),new T.MeshBasicMaterial({side:T.BackSide,toneMapped:false,color:0xd8cfc4}));__arc.position.set(12.9,1.5,11.5);scene.add(__arc);setSkyView();
+ window.__arc=new T.Mesh(new T.CylinderGeometry(40,40,56,72,1,true,-0.838,3.316),new T.MeshBasicMaterial({side:T.BackSide,toneMapped:false,color:0xd8cfc4}));__arc.position.set(10.5,1.5,8.5);scene.add(__arc);setSkyView();
  const shape=new T.Shape(FLOOR.map(p=>new T.Vector2(p[0]/1000,-p[1]/1000)));
  const oak=TX.oak.clone();oak.needsUpdate=true;oak.repeat.set(1/1.2,1/1.2);
  const fl=new T.Mesh(new T.ShapeGeometry(shape),new T.MeshStandardMaterial({map:oak,roughness:.55}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;scene.add(fl);

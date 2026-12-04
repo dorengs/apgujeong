@@ -696,9 +696,10 @@ function hud(){
   setStat('sDir',dirName(fc(U).brg)+'향 '+Math.round(fc(U).brg)+'°');
   setStat('sRiver',r.river?r.river+'° '+(r.river>=60?'파노라마':r.river>=24?'넓게 보임':'일부 보임'):'안 보임',r.river>=24?'good':r.river?'warn':'bad');
   setStat('sNam',r.nam?'보임':'안 보임',r.nam?'good':'bad');
-  var hb=$('homeBtn');if(hb){var ok=U.type==='84A';hb.hidden=!ok;if(ok){hb.innerHTML='이 집 안에서 보기<small>'+U.t.id+'동 '+U.ho+'호 · '+st.f+'층 실내·평면·3D</small>';hb.onclick=function(){openHome(U,st.f);};}}
+  var hb=$('homeBtn');if(hb){var ok=U.type==='84A'||HOMES.indexOf(U.type)>=0;hb.hidden=!ok;if(ok){hb.innerHTML='이 집 안에서 보기<small>'+U.t.id+'동 '+U.ho+'호 · '+st.f+'층 '+(U.type==='84A'?'실내·평면·3D':'조망·평면도')+'</small>';hb.onclick=function(){openHome(U,st.f);};}}
 }
-function openHome(U,f){var ov=$('homeOv');$('homeFrame').src='home84a/index.html#d'+U.t.id+'-f'+f;ov.hidden=false;}
+var HOMES=['94A','102A','112C','124A','138A','148C','159A','169A','179A','197A'];
+function openHome(U,f){var ov=$('homeOv');$('homeFrame').src=U.type==='84A'?'home84a/index.html#d'+U.t.id+'-f'+f:'unit/index.html#d'+U.t.id+'-h'+U.ho+'-f'+f;$('homeTitle').textContent=U.type+' · '+U.t.id+'동 '+U.ho+'호 · 이 집 안에서 보기';ov.hidden=false;}
 
 function mode(m){st.mode=(m==='unit'&&st.u)?'unit':'over';if(st.mode==='over')$('sLook').lastChild.textContent='단지 전체';press($('mOver'),st.mode==='over');press($('mUnit'),st.mode==='unit');dirty=true;}
 function mark(U,on){U.side.emissive.setHex(on?0x3a3000:0);}

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이 집 안에서 보기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500&display=swap">
+<style>
+/* VOICE: model-house concierge, calm
+   IDEA: the brochure page for this exact unit, opened at its window
+   PICTURE: the real view from this unit and floor, with the floor plan one tap away
+   COLOUR and TYPE: warm ivory, greige, bronze accent; Noto Serif KR titles, Noto Sans KR text
+   LAYOUT: picture left, facts and floor choice right; stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#161412);--panel:light-dark(#fbf9f5,#201d1a);--ink:light-dark(#24211e,#efe9e0);--mute:light-dark(#76695c,#a99d90);--line:light-dark(#e3ddd2,#36312c);--acc:#8c6a43;--acc2:light-dark(#3a332c,#e9dcc8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans KR",system-ui,sans-serif;display:flex;flex-direction:column}
+header{display:flex;align-items:flex-end;gap:20px;padding:14px clamp(16px,3vw,28px) 10px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.type{font-family:"Noto Serif KR",serif;font-size:34px;line-height:1;white-space:nowrap}.type small{font-size:16px;margin-left:8px;color:var(--mute)}
+header h1{margin:0;font-family:"Noto Serif KR",serif;font-weight:500;font-size:19px}header .sub{font-size:13px;color:var(--mute)}
+.brand{margin-left:auto;text-align:right;font-size:13px;color:var(--mute);line-height:1.45}.brand b{display:block;color:var(--ink);font-weight:500}
+.cta{display:inline-block;margin-top:5px;background:var(--acc2);color:var(--bg);padding:7px 14px;border-radius:999px;text-decoration:none;font-weight:500}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);min-height:0}
+.pic{position:relative;background:#1b1916;min-height:340px;overflow:hidden}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s}
+.pic.plan{background:#f7f4ee}.pic.plan img{object-fit:contain;padding:10px}
+.tag{position:absolute;top:12px;left:12px;background:rgba(20,18,16,.6);color:#f2ece3;font-size:12px;padding:4px 10px;border-radius:999px}
+.seg{position:absolute;top:10px;right:10px;display:flex;gap:4px}
+button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:36px}
+button.on{background:var(--acc2);color:var(--bg);border-color:var(--acc2)}button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:50px 22px 18px;background:linear-gradient(transparent,rgba(16,14,12,.75));color:#f4efe7}
+.cap h2{margin:0 0 2px;font-family:"Noto Serif KR",serif;font-weight:500;font-size:clamp(22px,2.6vw,32px)}.cap p{margin:0;font-size:14px;opacity:.9}
+.pic.plan .cap{display:none}
+aside{background:var(--panel);border-left:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:14px;overflow:auto}
+aside h3{margin:0 0 6px;font-size:13px;color:var(--mute);font-weight:500}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}dt{color:var(--mute)}dd{margin:0;text-align:right;font-weight:500}
+.note{font-size:12px;color:var(--mute);line-height:1.55;border-top:1px solid var(--line);padding-top:10px}
+.soon{border:1px dashed var(--line);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--mute)}
+@media(max-width:900px){html,body{height:auto}body{display:block}main{grid-template-columns:minmax(0,1fr)}.pic{aspect-ratio:16/10;min-height:0}aside{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:600px){.brand{margin-left:0;text-align:left}.type{font-size:26px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="type" id="tType"></div>
+ <div><h1 id="tUnit">이 집 안에서 보기</h1><div class="sub" id="tSub"></div></div>
+ <div class="brand"><b>압구정동 현대아파트 전문 연세부동산중개법인(주)</b>이 타입 매물·상담 02-542-3400<br><a class="cta" href="tel:025423400">상담 전화하기</a></div>
+</header>
+<main>
+ <section class="pic" id="pic">
+  <img id="img" alt="">
+  <span class="tag" id="tag"></span>
+  <div class="seg"><button data-v="view" class="on">창밖 조망</button><button data-v="plan">평면도</button></div>
+  <div class="cap"><h2 id="cTitle"></h2><p id="cText"></p></div>
+ </section>
+ <aside>
+  <div><h3>층</h3><div class="row" id="tiers"></div></div>
+  <div><h3>창 방향</h3><div class="row" id="faces"></div></div>
+  <div><h3>이 세대</h3><dl id="facts"></dl></div>
+  <div class="soon">이 타입의 실내 연출 이미지와 3D 구조는 준비 중이에요. 지금은 실제 배치 기준 조망과 조합 평면도를 볼 수 있어요.</div>
+  <div class="note">조망은 조망 시뮬레이터 화면으로, 높이와 방향은 실제 단지 배치도 기준이에요. 평면도는 조합 설문조사용 대표 예시(안)이며 인허가 과정에서 바뀔 수 있어요.<br>연세부동산중개법인(주) · 02-542-3400</div>
+ </aside>
+</main>
+<script>
+{
+const T={"94A":[41,94.55,136.68],"102A":[44,102.81,147.20],"112C":[48,112.78,161.52],"124A":[53,124.74,176.45],"138A":[59,138.58,194.74],"148C":[63,148.94,209.48],"159A":[67,159.39,224.03],"169A":[71,169.44,238.35],"179A":[76,179.72,252.70],"197A":[83,197.79,276.51]};
+const U={"105-4": {"type": "102A", "area": 102, "fl": 66, "low": 2, "mid": 33, "fac": [282, 192]}, "107-1": {"type": "102A", "area": 102, "fl": 35, "low": 2, "mid": 18, "fac": [355, 85]}, "107-2": {"type": "102A", "area": 102, "fl": 35, "low": 2, "mid": 18, "fac": [355, 265, 85]}, "113-3": {"type": "102A", "area": 102, "fl": 40, "low": 2, "mid": 20, "fac": [282, 192]}, "105-1": {"type": "94A", "area": 94, "fl": 66, "low": 2, "mid": 33, "fac": [102, 12, 192]}, "106-3": {"type": "94A", "area": 94, "fl": 35, "low": 2, "mid": 18, "fac": [282, 102, 192]}, "108-4": {"type": "94A", "area": 94, "fl": 66, "low": 2, "mid": 33, "fac": [12, 102, 192]}, "104-5": {"type": "112C", "area": 112, "fl": 49, "low": 2, "mid": 25, "fac": [12, 102, 192]}, "104-3": {"type": "124A", "area": 124, "fl": 49, "low": 2, "mid": 25, "fac": [282, 192, 102]}, "106-5": {"type": "124A", "area": 124, "fl": 49, "low": 2, "mid": 25, "fac": [12, 102]}, "113-1": {"type": "138A", "area": 138, "fl": 40, "low": 2, "mid": 20, "fac": [282, 12, 102]}, "105-2": {"type": "148C", "area": 148, "fl": 66, "low": 2, "mid": 33, "fac": [12, 282, 102]}, "104-1": {"type": "159A", "area": 159, "fl": 49, "low": 2, "mid": 25, "fac": [282, 12, 102]}, "108-2": {"type": "159A", "area": 159, "fl": 66, "low": 2, "mid": 33, "fac": [282, 12, 192]}, "105-3": {"type": "169A", "area": 169, "fl": 66, "low": 2, "mid": 33, "fac": [282, 12, 192]}, "102-2": {"type": "179A", "area": 179, "fl": 45, "low": 2, "mid": 23, "fac": [282, 12, 102]}, "109-2": {"type": "179A", "area": 179, "fl": 49, "low": 2, "mid": 25, "fac": [282, 12, 192]}, "102-3": {"type": "197A", "area": 197, "fl": 45, "low": 2, "mid": 23, "fac": [282, 12, 192]}, "108-3": {"type": "197A", "area": 197, "fl": 66, "low": 2, "mid": 33, "fac": [282, 192, 102]}};
+const DIRS=['북','북동','동','남동','남','남서','서','북서'],dn=b=>DIRS[Math.round(((b%360)+360)%360/45)%8];
+let d=105,h=4,f=33;{const m=/^#d(\d+)-h(\d+)-f(\d+)$/.exec(location.hash);if(m){d=+m[1];h=+m[2];f=+m[3]}}
+let key=d+'-'+h;if(!U[key])key=Object.keys(U)[0];[d,h]=key.split('-').map(Number);
+const u=U[key],t=T[u.type]||[0,0,0];
+const fl={low:u.low+3,mid:u.mid,high:u.fl};
+let tier=f<=10?'low':f>=u.fl*.8?'high':'mid',face=0,view='view';
+const $=id=>document.getElementById(id);
+$('tType').innerHTML=`${u.type.replace(/(\d+)/,'$1㎡')}<small>${t[0]}평</small>`;
+$('tUnit').textContent=`${d}동 ${h}호 · 입주 후, 이 집에서 보는 풍경`;
+$('tSub').textContent=`압구정2구역 재건축 · 전용 ${t[1]}㎡ · 분양 ${t[2]}㎡ · 최고 ${u.fl}층`;
+$('facts').innerHTML=`<dt>타입</dt><dd>${u.type} · ${t[0]}평</dd><dt>전용 / 분양</dt><dd>${t[1]} / ${t[2]}㎡</dd><dt>동 최고층</dt><dd>${u.fl}층</dd><dt>창이 난 면</dt><dd>${u.fac.map(dn).join(' · ')}</dd>`;
+$('tiers').innerHTML=['low','mid','high'].map(k=>`<button data-t="${k}">${k==='low'?'저층':k==='mid'?'중층':'고층'} ${fl[k]}층</button>`).join('');
+$('faces').innerHTML=u.fac.map((b,i)=>`<button data-f="${i}">${dn(b)}쪽 면</button>`).join('');
+function show(){
+ const pic=$('pic'),img=$('img');pic.classList.toggle('plan',view==='plan');
+ document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
+ document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===tier));
+ document.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',+b.dataset.f===face));
+ if(view==='plan'){img.src=`plan/${u.type}.jpg`;img.alt=u.type+' 평면도';$('tag').textContent='조합 설문조사용 대표 예시(안) 평면';return}
+ img.src=`v/${d}-${h}-${tier}-${face}.jpg`;img.alt=`${d}동 ${h}호 ${fl[tier]}층 ${dn(u.fac[face])}쪽 조망`;
+ $('tag').textContent=`조망 시뮬레이터 화면 · ${d}동 ${h}호`;
+ $('cTitle').textContent=`${fl[tier]}층 · ${dn(u.fac[face])}쪽 창`;
+ $('cText').textContent=`${d}동 ${h}호 ${fl[tier]}층에서 ${dn(u.fac[face])}쪽(${u.fac[face]}°) 창으로 바라본 풍경이에요.`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v){view=b.dataset.v}else if(b.dataset.t){tier=b.dataset.t;view='view'}else if(b.dataset.f!=null){face=+b.dataset.f;view='view'}else return;show()});
+show();
+}
+</script>
+</body>
+</html>

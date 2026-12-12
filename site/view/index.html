@@ -10,7 +10,7 @@
 </script>
 
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>압구정 1~6구역 한강 조망 체험</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
@@ -106,38 +106,92 @@ button[aria-pressed="true"] small{color:#06202b}
 #mzoom{position:absolute;right:6px;bottom:6px;display:flex;gap:4px}
 #mzoom button{padding:1px 8px;min-width:28px;font-size:13px;line-height:1.5;background:rgba(13,27,38,.9)}
 #mini p{margin:6px 2px 0;font-size:11px;color:var(--muted)}
-#menu{display:none}
+#menu,#miniBtn,#call2,#sideClose,#hsum,#hudMore{display:none}
+#brand a{color:inherit;text-decoration:none}
+#brand a.tel span{display:none}
+#toast{position:absolute;left:50%;top:110px;transform:translateX(-50%);max-width:92%;padding:7px 14px;border-radius:999px;background:rgba(13,27,38,.9);color:var(--text);font-size:12px;text-align:center;word-break:keep-all;pointer-events:none;opacity:0;transition:opacity .35s;z-index:30}
+#toast.on{opacity:1}
 #load{position:absolute;inset:0;display:grid;place-items:center;color:#0d1b26;font-size:15px;pointer-events:none}
 #err{position:absolute;inset:0;display:none;place-items:center;padding:24px;text-align:center;color:#0d1b26}
-@media (max-width:820px){
-  #menu{display:inline-block}
-  #side{right:16px;width:auto;bottom:auto;max-height:66%;top:118px;display:none}
-  #side.open{display:flex}
-  #hud{left:16px}
+/* ───── 휴대폰 화면: 3D 조망이 주인공, 패널은 접어 두고 필요할 때만 ───── */
+@media (max-width:820px), (max-height:500px){
+  body{font-size:13px}
   #hint{display:none}
-  #brand{left:16px;right:16px;top:64px;max-width:none;justify-content:space-between;padding:6px 12px;gap:10px}
-  #brand img{height:30px}
-  #brand div{padding-left:10px}
-  #brand b{font-size:17px}
-  #mini{width:150px;top:118px}
+  /* 위 1줄: 회사 띠 (전화번호는 누르면 바로 전화) */
+  #brand{left:8px;right:8px;top:calc(8px + env(safe-area-inset-top,0px));max-width:none;height:42px;padding:4px 5px 4px 10px;gap:8px;justify-content:space-between;border-radius:10px}
+  #brand img{height:22px;max-width:44%}
+  #brand a.home{max-width:46%}
+  #brand div{border-left:0;padding-left:0}
+  #brand small{display:none}
+  #brand a.tel span{display:inline}
+  #brand a.tel{display:inline-flex;align-items:center;gap:5px;background:#c9a66b;color:#2b1f14;border-radius:999px;padding:5px 12px 5px 10px}
+  #brand b{font-size:15px;letter-spacing:0}
+  /* 위 2줄: 버튼 */
+  #top{left:8px;right:8px;top:calc(56px + env(safe-area-inset-top,0px));padding:4px;gap:4px;border-radius:10px}
+  #top button{padding:7px 6px;font-size:13px;white-space:nowrap}
+  #menu{display:inline-block;flex:1.25}
+  #mOver,#mUnit{flex:1}
+  body.unit #miniBtn{display:inline-block;flex:.7}
+  /* 세대 찾기: 아래에서 올라오는 창, 고르면 닫힘 */
+  #side{left:0;right:0;bottom:0;top:auto;width:auto;max-height:80%;border-radius:16px 16px 0 0;display:none;z-index:20;box-shadow:0 -6px 24px rgba(0,0,0,.35)}
+  #side.open{display:flex}
+  #sideClose{display:block;position:absolute;right:10px;top:10px;padding:4px 11px;font-size:16px;line-height:1.4}
+  #side header{padding:14px 14px 10px}
+  h1{font-size:16px;padding-right:44px}
+  #side header p{display:none}
+  #zones{margin-top:10px}
+  #scroll{padding:10px 14px calc(18px + env(safe-area-inset-bottom,0px))}
+  body.sheet #hud,body.sheet #mini,body.sheet #toast{display:none}
+  /* 아래 세대 정보: 평소엔 두 줄로 접고, '층·방향'을 누르면 펼침 */
+  #hud{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));padding:10px 12px;gap:8px 10px;border-radius:12px}
+  #who{font-size:15px;min-width:0;flex:1;line-height:1.25}
+  #who small{font-size:11px}
+  #hudMore{display:inline-block;padding:6px 10px;font-size:12px;white-space:nowrap}
+  #hsum{display:block;flex-basis:100%;font-size:13px;color:var(--text)}
+  #hsum em{font-style:normal;font-weight:600}
+  #hsum .g{color:var(--good)} #hsum .w{color:var(--warn)} #hsum .b{color:var(--bad)}
+  #hud .floor{flex-basis:100%;flex-wrap:nowrap}
+  #hud .floor button{flex:1;padding:7px 4px;white-space:nowrap}
+  #fRange,#fl,#faces,.stats{display:none}
+  #hud.more .floor{flex-wrap:wrap}
+  #hud.more #fRange{display:block;flex-basis:100%;width:auto;order:5;margin:4px 0}
+  #hud.more #fl{display:block;flex-basis:100%;order:6;color:var(--muted);font-size:12px}
+  #hud.more #faces{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  #faces button{white-space:nowrap;flex:0 0 auto}
+  #faces .sec{display:none}
+  /* 작은 배치도: '지도' 버튼으로 켜고 끔 */
+  #mini{width:148px;top:calc(104px + env(safe-area-inset-top,0px));right:8px;padding:5px}
   #mini p{display:none}
-  #top{left:16px;justify-content:space-between}
-  .stats{margin-left:0}
+  #mzoom button{padding:0 7px;min-width:24px}
+  #toast{top:calc(110px + env(safe-area-inset-top,0px))}
+}
+/* 폰을 가로로 들었을 때: 위 띠를 빼고 한 줄, 정보는 왼쪽 아래, 세대 찾기는 오른쪽 */
+@media (max-height:500px) and (orientation:landscape){
+  #brand{display:none}
+  #top{left:auto;right:8px;top:6px;width:auto}
+  #call2{display:inline-flex;align-items:center;padding:7px 10px;border-radius:6px;background:#c9a66b;color:#2b1f14;text-decoration:none;font-weight:600;font-size:13px;white-space:nowrap}
+  #hud{right:auto;width:min(58%,460px);bottom:6px}
+  #side{left:auto;right:0;top:0;bottom:0;width:min(380px,60%);max-height:none;border-radius:16px 0 0 16px}
+  #mini{top:52px}
+  #toast{top:52px}
 }
 </style>
 </head>
 <body>
 <canvas id="gl" aria-label="압구정 1~6구역 3D 조망 화면"></canvas>
 <div id="labels"></div>
-<div id="brand"><a class="home" href="https://yonseirealty.co.kr/" aria-label="연세부동산중개법인 홈페이지로 가기"><img alt="연세부동산중개법인 Yonsei Real Estate Agency Co., Ltd." src="img/logo.png"></a><div><small>압구정동 현대아파트 전문 · 문의전화</small><b>02-542-3400</b></div></div>
+<div id="brand"><a class="home" href="https://yonseirealty.co.kr/" aria-label="연세부동산중개법인 홈페이지로 가기"><img alt="연세부동산중개법인 Yonsei Real Estate Agency Co., Ltd." src="img/logo.png"></a><div><small>압구정동 현대아파트 전문 · 문의전화</small><a class="tel" href="tel:02-542-3400" aria-label="02-542-3400 전화 걸기"><span aria-hidden="true">📞</span><b>02-542-3400</b></a></div></div>
 <div id="hint">드래그로 둘러보기 · 휠로 확대 · 건물을 누르면 그 세대로 이동</div>
 <div id="load">지도 자료를 불러오는 중입니다…</div>
+<div id="toast" role="status"></div>
 <div id="err">이 브라우저에서 3D(WebGL)를 켤 수 없습니다. 크롬이나 엣지 최신 버전에서 열어 주세요.</div>
 
 <div class="panel" id="top">
-  <button id="menu" type="button">구역·세대</button>
+  <button id="menu" type="button">☰ 세대 찾기</button>
   <button id="mOver" type="button" aria-pressed="true">단지 전체</button>
   <button id="mUnit" type="button" aria-pressed="false">세대 조망</button>
+  <button id="miniBtn" type="button" aria-pressed="false">지도</button>
+  <a id="call2" href="tel:02-542-3400">📞 전화</a>
 </div>
 
 <div class="panel" id="mini" hidden>
@@ -150,6 +204,7 @@ button[aria-pressed="true"] small{color:#06202b}
 
 <aside class="panel open" id="side">
   <header>
+    <button id="sideClose" type="button" aria-label="세대 찾기 닫기">✕</button>
     <h1>압구정 1~6구역 한강 조망 체험</h1>
     <p>통합판 베이스(작업 중) · 2구역은 사업시행계획인가(안) 14개 동 2,384세대 · 다른 구역은 현재 건물</p>
     <div id="zones" role="group" aria-label="구역 바로가기"></div>
@@ -176,6 +231,8 @@ button[aria-pressed="true"] small{color:#06202b}
 
 <section class="panel" id="hud" hidden>
   <div id="who"></div>
+  <button id="hudMore" type="button" aria-expanded="false">층·방향 ▲</button>
+  <div id="hsum"></div>
   <div class="floor">
     <button id="fLow" type="button">저층</button>
     <button id="fMid" type="button">중층</button>

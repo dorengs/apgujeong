@@ -3,6 +3,8 @@
    기존 2구역판(별도 링크)에서 갈라 나온 것으로, 2구역 동 자료(POLY·TW)는 같고 주변을 실제 지형으로 바꿨다. */
 function main(BASE){
 'use strict';
+/* 휴대폰 화면(폭 820px 이하이거나 가로로 든 폰): 패널을 접고 3D를 크게, 두 손가락 확대, 세로 시야 보정 */
+var MQ=window.matchMedia('(max-width:820px), (max-height:500px)');function isM(){return MQ.matches;}
 
 /* ───────── 통합판 베이스 자료 ─────────
    BASE: 지도·항공사진 화면에서 딴 실제 지형(강가·도로·공원·단지 땅 격자), 구역 경계(dist), 현재 건물(apt·city), 다리 길, 강 중심선.
@@ -110,8 +112,8 @@ function fc(U){return U.fac[U.cur];}
 var canvas=document.getElementById('gl'), renderer;
 try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true});}
 catch(e){document.getElementById('err').style.display='grid';return;}
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;   // 그림자는 한 번만 계산
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,isM()?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=isM()?THREE.PCFShadowMap:THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;   // 그림자는 한 번만 계산
 var scene=new THREE.Scene();
 var HORIZON=0xc9d8e6;
 scene.fog=new THREE.Fog(HORIZON,2200,27000);
@@ -119,7 +121,7 @@ renderer.setClearColor(HORIZON);
 var camera=new THREE.PerspectiveCamera(55,1,1,60000);
 scene.add(new THREE.HemisphereLight(0xffffff,0x8d9485,0.82));
 var sun=new THREE.DirectionalLight(0xfff1d8,0.66); sun.position.set(-70,1470,1180); sun.target.position.set(430,0,280); scene.add(sun.target); scene.add(sun);
-sun.castShadow=true;(function(n){sun.shadow.mapSize.set(n,n);})(Math.min(window.innerWidth<820?2048:4096,renderer.capabilities.maxTextureSize||2048));sun.shadow.bias=-0.00012;
+sun.castShadow=true;(function(n){sun.shadow.mapSize.set(n,n);})(Math.min(isM()?2048:4096,renderer.capabilities.maxTextureSize||2048));sun.shadow.bias=-0.00012;
 (function(c){c.left=-1500;c.right=1500;c.top=1500;c.bottom=-1500;c.near=200;c.far=4200;})(sun.shadow.camera);
 (function(){
   var g=new THREE.SphereGeometry(45000,24,12), pos=g.attributes.position, col=[];
@@ -567,7 +569,7 @@ var BUF=[];   // 완충녹지는 바닥 그림(지도)에 들어 있다
   (function(){var x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;BUF.forEach(function(q){x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);z0=Math.min(z0,q[1]);z1=Math.max(z1,q[1]);});
     for(var k=0,n=0;k<12000&&n<760;k++){var x=x0+rnd()*(x1-x0),z=z0+rnd()*(z1-z0);if(!inPoly(x,z,BUF)||inSite(x,z)||!free(x,z))continue;if(riverInfo(x,z).d<HW+220)continue;add(x,z,3+rnd()*2.6);n++;}})();
   var nC=0,nL=0;T.forEach(function(t){if(t[3]<0.16)nC++;else nL++;});
-  var leaf=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,window.innerWidth<820?0:1),new THREE.MeshLambertMaterial({color:0xffffff}),nL),
+  var leaf=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,isM()?0:1),new THREE.MeshLambertMaterial({color:0xffffff}),nL),
       coni=new THREE.InstancedMesh(new THREE.ConeGeometry(1,1,7),new THREE.MeshLambertMaterial({color:0xffffff}),nC),
       trunk=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.5,0.65,1,5),new THREE.MeshLambertMaterial({color:0x6b5a45}),T.length);
   var G=[0x3f7d3f,0x4a8a45,0x579650,0x66a558,0x78b45f,0x8cbf63],CG=[0x2f6a45,0x377548,0x2a6040],o=new THREE.Object3D(),c=new THREE.Color(),iL=0,iC=0;
@@ -627,11 +629,14 @@ var st={mode:'over',u:null,f:20,yaw:ALLV.yaw,pitch:ALLV.pitch,dist:ALLV.dist,cx:
 var dirty=true;
 function setCam(){
   if(st.mode==='unit'&&st.u){var U=st.u,e=eyeOf(U,st.f),a=Math.atan2(fc(U).dz,fc(U).dx)+st.ly,cp=Math.cos(st.lp);
-    camera.fov=st.fov;camera.near=0.6;camera.position.set(e.x,e.y,e.z);camera.lookAt(e.x+Math.cos(a)*cp,e.y+Math.sin(st.lp),e.z+Math.sin(a)*cp);}
-  else{var cp2=Math.cos(st.pitch);camera.fov=50;camera.near=5;
+    camera.fov=effFov(st.fov,92);camera.near=0.6;var lp=st.lp+((camera.aspect||1)<0.8?-0.09:0);cp=Math.cos(lp);   // 세로 화면은 하늘을 줄이려고 조금 내려다본다
+    camera.position.set(e.x,e.y,e.z);camera.lookAt(e.x+Math.cos(a)*cp,e.y+Math.sin(lp),e.z+Math.sin(a)*cp);}
+  else{var cp2=Math.cos(st.pitch);camera.fov=effFov(50,75);camera.near=5;
     camera.position.set(st.cx+st.dist*cp2*Math.sin(st.yaw),70+st.dist*Math.sin(st.pitch),st.cz+st.dist*cp2*Math.cos(st.yaw));camera.lookAt(st.cx,70,st.cz);}
   camera.updateProjectionMatrix();
 }
+/* 세로 화면(가로<세로)이면 좌우 시야가 f도 가까이 되도록 위아래 시야를 넓히되 cap도를 넘지 않게 */
+function effFov(f,cap){var a=camera.aspect||1;if(a>=1)return f;var v=2*Math.atan(Math.tan(f*Math.PI/360)/a)*180/Math.PI;return Math.max(f,Math.min(cap,v));}
 var labelBox=document.getElementById('labels'),v3=new THREE.Vector3();
 landmarks.forEach(function(L){var d=document.createElement('div');d.className='lb'+(L.tw?' tw':'')+(L.wt?' wt':'')+(L.ho?' ho':'')+(L.ds?' ds':'')+(L.yh?' yh':'');d.textContent=L.n;labelBox.appendChild(d);L.el=d;});
 function drawLabels(w,h){
@@ -669,11 +674,13 @@ function buildList(){
 /* 구역 바로가기. 동·호 자료가 있는 구역(지금은 2구역)은 세대 목록을, 나머지는 안내를 보여 준다 */
 var ZNAME={1:'미성1·2차',2:'신현대 9·11·12차',3:'현대1~7·10·13·14차 등(구현대)',4:'현대8차·한양3·4·6차',5:'한양1·2차',6:'한양5·7·8차'};
 function zoneOf(z){for(var i=0;i<BASE.dist.length;i++)if(BASE.dist[i].id===z)return BASE.dist[i];return null;}
+function setSheet(on){$('side').classList.toggle('open',!!on);document.body.classList.toggle('sheet',!!on&&isM());}
+var tq=0;function toast(m,ms){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tq);tq=setTimeout(function(){t.classList.remove('on');},ms||3500);}
 function goZone(z){ui.zone=z;var d=zoneOf(z);
   if(z===0){st.cx=ALLV.cx;st.cz=ALLV.cz;st.dist=ALLV.dist;st.yaw=ALLV.yaw;st.pitch=ALLV.pitch;}
   else if(d){st.cx=d.c[0];st.cz=d.c[1];st.dist=Math.max(760,Math.sqrt(d.area)*2.7);st.pitch=0.6;}
   else{st.cx=30*K2;st.cz=20*K2;st.dist=1400;st.yaw=0.5;st.pitch=0.42;}
-  mode('over');render();hud();if(window.innerWidth<=820&&z!==2)$('side').classList.remove('open');}
+  mode('over');render();hud();if(isM()&&z!==2)setSheet(false);}
 function buildZones(){var bx=$('zones');bx.innerHTML='';[0,1,2,3,4,5,6].forEach(function(z){var b=el('button',null,z?z+'구역':'전체');b.type='button';press(b,ui.zone===z);b.onclick=function(){goZone(z);};bx.appendChild(b);});}
 function zoneInfo(){var d=zoneOf(ui.zone);if(!d)return;
   var fl=(d.cx||[]).map(function(c){return c[0]+' '+c[1]+'층';}).join(' · ');
@@ -684,7 +691,7 @@ function mid(U){return Math.max(2,Math.round(U.fl/2));}
 function low(U){return 2;}   // 필로티 바로 위 첫 세대층
 function setStat(id,txt,cls){var s=$(id);s.className='stat'+(cls?' '+cls:'');s.lastChild.textContent=txt;}
 function hud(){
-  var U=st.u,hide=!U||(st.mode==='over'&&ui.zone!==2&&(ui.zone!==0||window.innerWidth<=820));$('hud').hidden=hide;if(hide)return;
+  var U=st.u,hide=!U||(st.mode==='over'&&ui.zone!==2&&(ui.zone!==0||isM()));$('hud').hidden=hide;if(hide)return;
   $('who').innerHTML=U.t.id+'동 '+U.ho+'호<small>'+U.type+' · 전용 '+U.area+'㎡ · '+PY[U.area]+'평형</small>';
   $('fRange').max=U.fl;$('fRange').value=st.f;
   $('fLow').textContent='저층 '+low(U)+'F';$('fMid').textContent='중층 '+mid(U)+'F';$('fHigh').textContent='고층 '+U.fl+'F';
@@ -696,20 +703,27 @@ function hud(){
   setStat('sDir',dirName(fc(U).brg)+'향 '+Math.round(fc(U).brg)+'°');
   setStat('sRiver',r.river?r.river+'° '+(r.river>=60?'파노라마':r.river>=24?'넓게 보임':'일부 보임'):'안 보임',r.river>=24?'good':r.river?'warn':'bad');
   setStat('sNam',r.nam?'보임':'안 보임',r.nam?'good':'bad');
+  var rc=r.river>=24?'g':r.river?'w':'b';
+  $('hsum').innerHTML=st.f+'층 · '+dirName(fc(U).brg)+'향 · 한강 <em class="'+rc+'">'+(r.river?r.river+'° '+(r.river>=60?'파노라마':r.river>=24?'넓게':'일부'):'안 보임')+'</em> · 남산 <em class="'+(r.nam?'g':'b')+'">'+(r.nam?'보임':'안 보임')+'</em>';
 }
-function mode(m){st.mode=(m==='unit'&&st.u)?'unit':'over';if(st.mode==='over')$('sLook').lastChild.textContent='단지 전체';press($('mOver'),st.mode==='over');press($('mUnit'),st.mode==='unit');dirty=true;}
+var rotTold=false;
+function mode(m){st.mode=(m==='unit'&&st.u)?'unit':'over';document.body.classList.toggle('unit',st.mode==='unit');if(st.mode==='unit'&&isM()&&!rotTold&&window.innerWidth<window.innerHeight){rotTold=true;setTimeout(function(){toast('가로로 돌리면 더 넓게 보여요 · 두 손가락으로 확대·축소');},400);}if(st.mode==='over')$('sLook').lastChild.textContent='단지 전체';press($('mOver'),st.mode==='over');press($('mUnit'),st.mode==='unit');dirty=true;}
 function mark(U,on){U.side.emissive.setHex(on?0x3a3000:0);}
 function pick(U,keepFloor){
   if(st.u)mark(st.u,false);
   st.u=U;U.cur=0;mark(U,true);ui.dong=U.t;ui.area=U.area;ui.zone=2;miniFocus();
   if(!keepFloor||st.f>U.fl)st.f=mid(U);st.ly=0;st.lp=-0.1;st.fov=62;
-  mode('unit');render();hud();$('side').classList.remove('open');
+  mode('unit');render();hud();setSheet(false);
 }
 function setFloor(f){if(!st.u)return;st.f=Math.max(2,Math.min(st.u.fl,f));hud();dirty=true;}
 $('tabD').onclick=function(){ui.tab='D';render();};$('tabT').onclick=function(){ui.tab='T';render();};
 $('mOver').onclick=function(){mode('over');};
 $('mUnit').onclick=function(){if(st.u&&ui.zone!==2){ui.zone=2;render();}mode('unit');hud();};
-$('menu').onclick=function(){$('side').classList.toggle('open');};
+$('menu').onclick=function(){setSheet(!$('side').classList.contains('open'));};
+$('sideClose').onclick=function(){setSheet(false);};
+$('hudMore').onclick=function(){var on=$('hud').classList.toggle('more');this.textContent=on?'접기 ▼':'층·방향 ▲';this.setAttribute('aria-expanded',on?'true':'false');};
+$('miniBtn').onclick=function(){ui.mini=!ui.mini;press(this,ui.mini);dirty=true;};
+MQ.addEventListener&&MQ.addEventListener('change',function(){if(!isM())setSheet(true);else setSheet(false);dirty=true;});
 $('fLow').onclick=function(){setFloor(low(st.u));};$('fMid').onclick=function(){setFloor(mid(st.u));};$('fHigh').onclick=function(){setFloor(st.u.fl);};
 $('fRange').oninput=function(){setFloor(+this.value);};
 
@@ -722,7 +736,7 @@ function miniSoon(){if(mq)return;mq=true;requestAnimationFrame(function(){mq=fal
 function mvZoom(f,sx,sz){var k0=MV.k,k1=Math.max(0.22,Math.min(8,k0*f)),wx=MV.x+sx/k0,wz=MV.z+sz/k0;MV.k=k1;MV.x=wx-sx/k1;MV.z=wz-sz/k1;mvClamp();miniSoon();}
 function miniFocus(){if(!st.u||MV.k<=1.05)return;var F=fc(st.u);if(Math.abs(F.ex-MV.x)>MW/2/MV.k*0.8||Math.abs(F.ez-MV.z)>MH/2/MV.k*0.8){MV.x=F.ex;MV.z=F.ez;mvClamp();}}
 function drawMini(){
-  var bx=$('mini'),on=st.mode==='unit'&&!!st.u;bx.hidden=!on;if(!on)return;
+  var bx=$('mini'),on=st.mode==='unit'&&!!st.u&&(!isM()||!!ui.mini);bx.hidden=!on;if(!on)return;
   var w=mm.clientWidth,dpr=Math.min(window.devicePixelRatio||1,2);
   if(mm.width!==Math.round(w*dpr)){mm.width=Math.round(w*dpr);mm.height=Math.round(w*MH/MW*dpr);}
   var k=mm.width/MW,zk=MV.k,u=1/zk,s5=Math.sqrt(u),s7=Math.pow(u,0.75);
@@ -742,7 +756,7 @@ function drawMini(){
   towers.forEach(function(T){T.links.forEach(function(L){mpath(L.pts);mc.fillStyle='#dedfda';mc.fill();});
     T.units.forEach(function(U){mpath(U.pts);mc.fillStyle=COL[U.area];mc.fill();mc.strokeStyle='#2b2f33';mc.lineWidth=1.2*s5;mc.stroke();});
     mpath(T.core);mc.fillStyle='#f4f4f1';mc.fill();mc.strokeStyle='#2b2f33';mc.lineWidth=1.2*s5;mc.stroke();});
-  var U=st.u,F=fc(U),a0=Math.atan2(F.dz,F.dx)+st.ly,half=Math.atan(Math.tan(st.fov*Math.PI/360)*camera.aspect),R=300;
+  var U=st.u,F=fc(U),a0=Math.atan2(F.dz,F.dx)+st.ly,half=Math.atan(Math.tan(camera.fov*Math.PI/360)*camera.aspect),R=300;
   var g=mc.createRadialGradient(F.ex,F.ez,0,F.ex,F.ez,R);g.addColorStop(0,'rgba(255,208,64,.85)');g.addColorStop(1,'rgba(255,208,64,0)');
   mc.beginPath();mc.moveTo(F.ex,F.ez);mc.arc(F.ex,F.ez,R,a0-half,a0+half);mc.closePath();mc.fillStyle=g;mc.fill();
   mpath(U.pts);mc.strokeStyle='#ffd040';mc.lineWidth=5*s7;mc.stroke();
@@ -771,25 +785,32 @@ $('mzIn').onclick=function(){mvZoom(1.5,0,0);};
 $('mzOut').onclick=function(){mvZoom(1/1.5,0,0);};
 $('mzAll').onclick=function(){MV.k=1;MV.x=0;MV.z=-44;miniSoon();};
 var drag=null,ray=new THREE.Raycaster(),m2=new THREE.Vector2();
-canvas.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY,moved:0};try{canvas.setPointerCapture(e.pointerId);}catch(_){}});
-canvas.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;drag.moved+=Math.abs(dx)+Math.abs(dy);
+var pts={},pinch=null;
+function zoomBy(s){if(st.mode==='unit')st.fov=Math.max(20,Math.min(85,st.fov*s));else st.dist=Math.max(350,Math.min(9000,st.dist*s));dirty=true;}
+function pdist(){var k=Object.keys(pts);if(k.length<2)return 0;var a=pts[k[0]],b=pts[k[1]];return Math.hypot(a.x-b.x,a.y-b.y)||1;}
+canvas.addEventListener('pointerdown',function(e){pts[e.pointerId]={x:e.clientX,y:e.clientY};try{canvas.setPointerCapture(e.pointerId);}catch(_){}
+  if(Object.keys(pts).length>=2){pinch={d:pdist()};drag=null;}else drag={x:e.clientX,y:e.clientY,moved:0};});
+canvas.addEventListener('pointermove',function(e){if(pts[e.pointerId]){pts[e.pointerId].x=e.clientX;pts[e.pointerId].y=e.clientY;}
+  if(pinch){var d=pdist();if(d){zoomBy(pinch.d/d);pinch.d=d;}return;}
+  if(!drag)return;var dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;drag.moved+=Math.abs(dx)+Math.abs(dy);
   if(st.mode==='unit'){var k=st.fov/62*0.004;st.ly=Math.max(-1.95,Math.min(1.95,st.ly-dx*k));st.lp=Math.max(-1.0,Math.min(0.6,st.lp+dy*k));}
   else{st.yaw-=dx*0.005;st.pitch=Math.max(0.08,Math.min(1.45,st.pitch+dy*0.004));}
   dirty=true;});
-canvas.addEventListener('pointerup',function(e){var d=drag;drag=null;if(!d||d.moved>6||st.mode!=='over')return;
+function ptrEnd(e){delete pts[e.pointerId];if(pinch&&Object.keys(pts).length<2)pinch=null;}
+canvas.addEventListener('pointercancel',function(e){ptrEnd(e);drag=null;});
+canvas.addEventListener('pointerup',function(e){var d=drag;drag=null;var wasPinch=!!pinch||Object.keys(pts).length>1;ptrEnd(e);if(wasPinch)return;if(!d||d.moved>6||st.mode!=='over')return;
   var r=canvas.getBoundingClientRect();m2.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(m2,camera);
   var hit=ray.intersectObjects(wingMeshes)[0];if(hit)pick(hit.object.userData.u);});
-canvas.addEventListener('wheel',function(e){e.preventDefault();var s=e.deltaY>0?1.1:0.9;
-  if(st.mode==='unit')st.fov=Math.max(20,Math.min(85,st.fov*s));else st.dist=Math.max(350,Math.min(9000,st.dist*s));dirty=true;},{passive:false});
+canvas.addEventListener('wheel',function(e){e.preventDefault();zoomBy(e.deltaY>0?1.1:0.9);},{passive:false});
 window.addEventListener('keydown',function(e){if(!st.u||st.mode!=='unit')return;if(e.target&&e.target.tagName==='INPUT')return;if(e.key==='ArrowUp'){setFloor(st.f+1);e.preventDefault();}if(e.key==='ArrowDown'){setFloor(st.f-1);e.preventDefault();}});
 
-(function(){var U=units.filter(function(u){return u.t.id===108&&u.ho===3;})[0];st.u=U;mark(U,true);st.f=mid(U);ui.dong=U.t;ui.area=U.area;render();hud();mode('over');goZone(2);})();
+(function(){var U=units.filter(function(u){return u.t.id===108&&u.ho===3;})[0];st.u=U;mark(U,true);st.f=mid(U);ui.dong=U.t;ui.area=U.area;render();hud();mode('over');goZone(2);if(isM()){setSheet(false);setTimeout(function(){toast('한 손가락: 둘러보기 · 두 손가락: 확대·축소 · 건물을 누르면 그 세대 창가로',4500);},600);}})();
 window.__f=function(d){return units.filter(function(u){return u.t.id===d;}).map(function(U){return U.ho+'호 '+U.fac.map(function(F){return dirName(F.brg)+Math.round(F.len);}).join('/');}).join('  ');};
 window.__t=function(d,h,f,m){var U=units.filter(function(u){return u.t.id===d&&u.ho===h;})[0];pick(U);if(f)setFloor(f);if(m)mode(m);return U.fac.map(function(F,i){U.cur=i;var r=analyse(U,st.f);U.cur=0;return dirName(F.brg)+':'+r.river+(r.nam?'N':'');}).join(' ');};
 window.__mv=MV;
 window.__v=function(y,p,d,t){st.yaw=y;st.pitch=p;st.dist=d;var T=t&&towers.filter(function(q){return q.id===t;})[0];st.cx=T?T.x:30*K2;st.cz=T?T.z:20*K2;dirty=true;};
 window.__go=function(cx,cz,d,y,p){st.cx=cx;st.cz=cz;st.dist=d;if(y!=null)st.yaw=y;if(p!=null)st.pitch=p;mode('over');};
-window.__zone=goZone;window.__LU=LU;
+window.__zone=goZone;window.__st=st;window.__LU=LU;
 frame();
 }
 

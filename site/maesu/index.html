@@ -9,6 +9,8 @@
   gtag('js', new Date());
 </script>
 <meta charset="utf-8">
+<script>if (/[?&]embed=1(&|$)/.test(location.search)) document.documentElement.classList.add('embed');</script>
+<style>html.embed header.top,html.embed #ystn{display:none!important}html.embed main.wrap{padding-top:14px}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>압구정 매수 계산기</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -746,6 +748,8 @@ const dock = $('dock');
 const io = new IntersectionObserver(es => { dock.classList.toggle('off', es[es.length - 1].isIntersecting); }, { threshold: 0.12 });
 io.observe($('r-board'));
 $('dock-btn').addEventListener('click', () => $('r-board').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }));
+/* 홈페이지 작은 창에서 넘긴 예산(?b=40, 단위 억 원)이 있으면 그 값으로 바로 계산 */
+try { const qb = new URLSearchParams(location.search).get('b'); if (qb && /^\d{1,4}(\.\d{1,2})?$/.test(qb)) { $('budget').value = qb; S.mode = 'budget'; } } catch (e) {}
 APG = fromSnap();
 setMode(S.mode);
 /* 전광판과 같은 사이트(dorengs.github.io/apgujeong/)에 올리면 최신 data.js를 읽습니다 */

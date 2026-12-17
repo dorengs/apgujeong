@@ -1,0 +1,46 @@
+name: '🔎 Antigravity PR Review'
+
+# PR(수정 요청)이 열릴 때마다 Google Antigravity(Gemini)가 코드를 검토하고 PR에 의견을 남깁니다.
+# 필요한 것: 저장소 Settings > Secrets and variables > Actions 에 GEMINI_API_KEY 등록
+# (키 발급: https://aistudio.google.com/app/api-keys)
+# 참고: 자동 갱신(update.yml)은 main에 바로 올리므로 이 검토는 실행되지 않습니다.
+
+on:
+  pull_request:
+    types: [opened, reopened]
+  workflow_dispatch: # Actions 탭에서 수동 실행
+
+concurrency:
+  group: '${{ github.workflow }}-${{ github.event.pull_request.number || github.ref_name }}'
+  cancel-in-progress: true
+
+jobs:
+  antigravity-review:
+    runs-on: 'ubuntu-latest'
+    # 같은 저장소에서 올린 PR만 검토(외부 포크 PR은 제외)
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    timeout-minutes: 20
+
+    permissions:
+      contents: 'read'
+      pull-requests: 'write'
+
+    steps:
+      - name: 'Checkout Repository'
+        uses: 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: 'Run Antigravity PR Review'
+        # rsamborski/run-agy-sdk (Google 개발자의 공개 예제 액션), 2026-12-17 커밋에 고정
+        uses: 'rsamborski/run-agy-sdk@a7398874f30f9605afcc8a031145ca45bc76166d'
+        id: 'agy_pr_review'
+        with:
+          api-key: '${{ secrets.GEMINI_API_KEY }}'
+          github-token: '${{ github.token }}'
+          mode: 'review'
+          prompt: '/antigravity-review'
+          additional_context: 'Write every review comment and the summary in Korean (한국어).'
+          trust-workspace: 'false'
+          sandbox-profile: 'true'
+          stream-output: 'false'

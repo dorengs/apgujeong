@@ -44,3 +44,5 @@ jobs:
           trust-workspace: 'false'
           sandbox-profile: 'true'
           stream-output: 'false'
+          # 무료 등급은 하루 20회 요청 한도 → 한 번 검토에 AI 호출을 15회까지만
+          max-model-calls: '15'

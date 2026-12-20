@@ -417,7 +417,7 @@ details[open] > .row-sum .chev{transform:rotate(-135deg)}
 <script>
   (function () {
     var v = ((location.search.match(/[?&]v=([abcde])/i) || [])[1] || 'e').toLowerCase();
-    document.write(v === 'e' ? '<script src="chart-e.js?v=3"><\/script>' : '<script src="hist-old.js"><\/script><script src="proto.js?v=3"><\/script>');
+    document.write(v === 'e' ? '<script src="../chart.js?v=20261220"><\/script>' : '<script src="hist-old.js"><\/script><script src="proto.js?v=3"><\/script>');
   })();
 </script>
 <script>
@@ -757,7 +757,7 @@ details[open] > .row-sum .chev{transform:rotate(-135deg)}
       ? '2006년 이후 ' + g.n.toLocaleString('ko-KR') + '건 · 최근 1년 ' + g.n12 + '건' + (g.nc ? ' · 해제 ' + g.nc + '건 제외' : '')
       : '신고된 거래가 생기면 이 자리에 나타납니다.';
     body.appendChild(el('p', 'row-note', cnt));
-    if (window.PROTO) window.PROTO.mount(body, g, d);   /* 그래프 시안 */
+    var CH = window.PROTO || window.APGChart; if (CH) CH.mount(body, g, d);   /* 그래프 시안(E는 전광판의 chart.js) */
     d.appendChild(body);
     return d;
   }

@@ -188,6 +188,84 @@ details[open] > .row-sum .chev{transform:rotate(-135deg)}
 .more::after{content:"";width:7px;height:7px;margin-left:2px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-2px) rotate(45deg);transition:transform .15s}
 .more[aria-expanded=true]::after{transform:translateY(2px) rotate(-135deg)}
 .t-hint{margin:6px 0 0;font-size:12px;color:var(--muted);word-break:keep-all}
+/* ── 평형별 가격 흐름 그래프(chart.js): 실거래 점 + 추세선 ── */
+:root{--s1:#257de0;--s2:#f47230;--s3:#00b894;--down:#2456c9;--pt-op:.5;--vol-op:.4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--s1:#338ced;--s2:#e76624;--s3:#00a888;--down:#86abff;--pt-op:.72;--vol-op:.6}}
+:root[data-theme="dark"]{--s1:#338ced;--s2:#e76624;--s3:#00a888;--down:#86abff;--pt-op:.72;--vol-op:.6}
+.ch{margin:14px 0 2px;padding:14px 14px 10px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.ch-head{margin-bottom:10px}
+.ch-title{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:3px}
+.ch-now{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.ch-now .won .pre{font-size:14px;margin:0 2px 0 0}
+.ch-cap{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ch-stats{display:flex;flex-wrap:wrap;gap:3px 14px;margin-top:5px;font-size:13px;font-variant-numeric:tabular-nums}
+.ch-stats .st{white-space:nowrap}
+.ch-stats .st b{font-weight:700}
+.ch-stats .st i{font-style:normal;color:var(--muted);margin-left:5px}
+.ch-stats .up b{color:var(--up)}
+.ch-stats .down b{color:var(--down)}
+.ch-ctl{display:flex;flex-wrap:wrap;gap:6px 10px;margin-bottom:8px}
+.seg{display:inline-flex;background:var(--chip);border-radius:8px;padding:2px;gap:2px}
+.seg button{border:0;background:none;font:inherit;font-size:12.5px;font-weight:600;color:var(--muted);padding:5px 9px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.seg button:disabled{opacity:.38;cursor:default}
+.ch-msg{margin:-2px 0 8px;font-size:12.5px;color:var(--muted)}
+.ch-msg:empty{display:none}
+.ch-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px;font-size:12.5px}
+.ch-chips-lab{flex:none;white-space:nowrap;color:var(--muted);font-weight:600;margin-right:2px;position:sticky;left:0;z-index:1;background:var(--surface);padding-right:6px}
+.cmp{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 10px;font:inherit;font-size:12.5px;cursor:pointer}
+.cmp.me{font-weight:700;cursor:default}
+.cmp[aria-pressed=false]{color:var(--muted)}
+.chip-key{display:inline-block;width:14px;height:2px;border-radius:2px;background:var(--k);box-shadow:0 0 0 0.5px var(--line)}
+.line-key{display:inline-block;width:12px;height:2px;border-radius:2px;background:var(--k);vertical-align:middle;margin-right:4px}
+.ch-read{min-height:44px;margin:0 0 6px;padding:6px 9px;border-radius:8px;background:var(--bg);font-size:12.5px;line-height:1.45}
+.ch-read .rd-hint{color:var(--muted)}
+.rd-1,.rd-2{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 8px;font-variant-numeric:tabular-nums}
+.rd-1 b{font-size:14.5px}
+.rd-d,.rd-m,.rd-2{color:var(--muted)}
+.rd-2 b{color:var(--ink);font-weight:600}
+.rd-i{white-space:nowrap}
+.ch-plot{position:relative;width:100%;touch-action:pan-y}
+.ch-plot svg{display:block;overflow:visible;font-family:var(--f-body)}
+.ch-plot.kb{outline:2px solid var(--up);outline-offset:3px;border-radius:6px}
+.ch-plot .hit{outline:none}
+.ch-plot .ax text{font-size:11px;fill:var(--muted);font-variant-numeric:tabular-nums}
+.ch-plot .grid{stroke:var(--line);stroke-width:1}
+.ch-plot .tick,.ch-plot .base{stroke:var(--muted);stroke-width:1;opacity:.6}
+.ch-plot .flag{font-size:11.5px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:3px}
+.ch-plot .vlab{font-size:10.5px;fill:var(--muted)}
+.ch-plot .lead{stroke:var(--k);stroke-width:1;stroke-dasharray:2 3}
+.ch-plot .end{font-size:11.5px;font-weight:600;fill:var(--ink)}
+.ch-plot .cross{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.ch-plot .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
+.ch .pt{fill:var(--s1);opacity:var(--pt-op)}
+.ch .pt-x{fill:var(--surface);stroke:var(--muted);stroke-width:1.2}
+.ch .tr{fill:none;stroke:var(--k);stroke-width:2.25;stroke-linejoin:round;stroke-linecap:round}
+.ch .tr-cmp{stroke-width:2}
+.ch .tr-gap{fill:none;stroke:var(--k);stroke-width:1.6;stroke-dasharray:1 4.5;stroke-linecap:round}
+.ch .cv{fill:var(--k)}
+.ch .pk{fill:var(--surface);stroke:var(--s1);stroke-width:2}
+.ch .pt-last{fill:var(--s1);stroke:var(--surface);stroke-width:2}
+.ch .vb{fill:var(--s1);opacity:var(--vol-op)}
+.ch .vb-wip{opacity:1}
+.ch .hatch-bg{fill:var(--s1);opacity:.13}
+.ch .hatch-ln{stroke:var(--s1);stroke-width:1.7;opacity:.8}
+.ch-tip{position:absolute;top:0;left:0;z-index:2;min-width:120px;max-width:340px;padding:8px 11px;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.16);font-size:12px;pointer-events:none}
+.ch-tip .rd-1{margin-bottom:2px}
+.ch-tip .rd-2,.ch-tip .rd-i{display:block}
+.ch-leg{display:flex;flex-wrap:wrap;gap:3px 14px;margin:8px 0 0;font-size:11.5px;color:var(--muted)}
+.ch-leg span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.ch-leg svg{flex:none;overflow:visible}
+.ch-tbl{margin-top:6px;font-size:13px}
+.ch-tbl summary{cursor:pointer;color:var(--muted);font-size:12.5px;padding:4px 0}
+.ch-tbl .t-wrap{max-height:280px;overflow:auto}
+@media (max-width:640px){
+  .ch{padding:12px 10px 8px}
+  .seg button{padding:8px 9px;font-size:12px}
+  .ch-chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin-right:-10px}
+  .ch-chips-lab{box-shadow:6px 0 6px var(--surface)}
+  .cmp{flex:none;padding:7px 11px}
+}
 .empty{margin:28px 0;padding:20px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center}
 
 /* 안내 */
@@ -292,6 +370,7 @@ details[open] > .row-sum .chev{transform:rotate(-135deg)}
     <li>국토교통부 실거래가 공개시스템의 아파트 매매 자료이며, 2006년 1월 이후 신고분을 계약일 기준으로 정리했습니다.</li>
     <li>뜬 날은 국토부 공개 자료에 거래가 처음 나타난 날입니다. <span id="since-note"></span></li>
     <li>계약 해제로 신고된 거래는 최고가와 최근 거래에서 뺐습니다.</li>
+    <li>가격 흐름 그래프의 점은 실거래 한 건이고, 선은 그 거래 앞뒤 3개월 거래의 중간값입니다. 직거래와 주변 시세(앞뒤 1년 중간값)의 60%에 못 미치는 거래는 회색 빈 점으로만 표시하고 선 계산에서 뺐습니다.</li>
     <li>평형은 현장에서 부르는 호칭이고, 전용면적을 함께 적었습니다.</li>
     <li>저층·코너 세대처럼 면적이 다른 일부 거래는 평형별 집계에 넣지 않았습니다.</li>
     <li>계약 후 30일 안에 신고하므로 최근 계약은 늦게 나타날 수 있습니다. 동은 소유권 이전등기 뒤에 공개됩니다.</li>
@@ -303,6 +382,7 @@ details[open] > .row-sum .chev{transform:rotate(-135deg)}
 
 <!-- 열 때마다 최신 자료를 받도록 주소 끝에 시각(분 단위)을 붙인다. 휴대폰·브라우저에 남은 예전 data.js를 쓰지 않게 하려는 것. -->
 <script>document.write('<script src="data.js?v=' + Math.floor(Date.now() / 60000) + '"><\/script>');</script>
+<script src="chart.js?v=20261220"></script>
 <script>
 (function () {
   var D = window.APG;
@@ -640,6 +720,7 @@ details[open] > .row-sum .chev{transform:rotate(-135deg)}
       ? '2006년 이후 ' + g.n.toLocaleString('ko-KR') + '건 · 최근 1년 ' + g.n12 + '건' + (g.nc ? ' · 해제 ' + g.nc + '건 제외' : '')
       : '신고된 거래가 생기면 이 자리에 나타납니다.';
     body.appendChild(el('p', 'row-note', cnt));
+    if (window.APGChart) window.APGChart.mount(body, g, d);   /* 가격 흐름 그래프(chart.js) */
     d.appendChild(body);
     return d;
   }

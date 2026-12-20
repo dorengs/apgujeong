@@ -228,7 +228,7 @@ details[open] > .row-sum .chev{transform:rotate(-135deg)}
 .seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
 .seg button:focus-visible,.cmp:focus-visible{outline:2px solid var(--s1);outline-offset:1px}
 .ch-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px;font-size:12.5px}
-.ch-chips-lab{flex:none;white-space:nowrap;color:var(--muted);font-weight:600;margin-right:2px}
+.ch-chips-lab{flex:none;white-space:nowrap;color:var(--muted);font-weight:600;margin-right:2px;position:sticky;left:0;z-index:1;background:var(--surface);padding-right:6px}
 .cmp{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 10px;font:inherit;font-size:12.5px;cursor:pointer}
 .cmp.me{font-weight:700;cursor:default}
 .cmp[aria-pressed=false]{color:var(--muted)}
@@ -246,17 +246,20 @@ details[open] > .row-sum .chev{transform:rotate(-135deg)}
 .ch-plot .flag{font-size:11.5px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:3px}
 .ch-plot .band{fill:var(--c-band)}
 .ch-plot .vbar{fill:var(--c-vol)}
+.ch-plot .band-d{fill:var(--s1);opacity:.22}
+.ch-plot .vbar-d{fill:var(--s1);opacity:.4}
+.ch-plot .ln-cmp{stroke-width:2}
 .ch-plot .vlab{font-size:10.5px;fill:var(--muted)}
 .ch-plot .lead{stroke:var(--k);stroke-width:1;stroke-dasharray:2 3}
 .ch-plot .end{font-size:11.5px;font-weight:600;fill:var(--ink)}
 .ch-plot .cross{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
 .ch-plot .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
-.ch-tip{position:absolute;top:0;left:0;z-index:2;min-width:120px;max-width:230px;padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.16);font-size:12px;pointer-events:none}
+.ch-tip{position:absolute;top:0;left:0;z-index:2;min-width:120px;max-width:290px;padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.16);font-size:12px;pointer-events:none}
 .tt-h{color:var(--muted);margin-bottom:3px}
 .tt-r{display:flex;align-items:center;gap:6px;white-space:nowrap}
 .tt-r b{font-size:14px;font-variant-numeric:tabular-nums}
 .tt-n{color:var(--muted)}
-.tt-s{color:var(--muted);margin-top:3px}
+.tt-s{color:var(--muted);margin-top:3px;word-break:keep-all}
 .line-key{display:inline-block;width:12px;height:2px;border-radius:2px;background:var(--k)}
 .ch-msg{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
 .ch-msg:empty{display:none}
@@ -274,9 +277,10 @@ details[open] > .row-sum .chev{transform:rotate(-135deg)}
   <a href="?v=a" data-v="a"><b>A</b> 건별 꺾은선</a>
   <a href="?v=b" data-v="b"><b>B</b> 월·분기 + 거래량</a>
   <a href="?v=c" data-v="c"><b>C</b> 평형 비교 · 평당가</a>
+  <a href="?v=d" data-v="d"><b>D</b> B+C 합친 안</a>
   <span class="pb-hint">아래에서 아무 평형이나 눌러 보세요</span>
 </nav>
-<script>document.querySelectorAll('.proto-bar a').forEach(function (a) { var v = (location.search.match(/[?&]v=([abc])/i) || [])[1] || 'a'; if (a.dataset.v === v.toLowerCase()) a.setAttribute('aria-current', 'page'); a.href = a.getAttribute('href') + location.hash; });</script>
+<script>document.querySelectorAll('.proto-bar a').forEach(function (a) { var v = (location.search.match(/[?&]v=([abcd])/i) || [])[1] || 'a'; if (a.dataset.v === v.toLowerCase()) a.setAttribute('aria-current', 'page'); a.href = a.getAttribute('href') + location.hash; });</script>
 
 <main class="wrap">
   <section class="board" aria-labelledby="title">

@@ -2,13 +2,14 @@
    시안 A: 건별 꺾은선 + 기간(6개월~전체)
    시안 B: 건별·월·분기 단위 선택 + 가격 범위(최고~최저) + 아래 거래량 막대(주식 차트처럼 두 칸)
    시안 C: 같은 단지 다른 평형·비슷한 평형과 비교 + 가격/평당가 전환 (분기 중간값)
+   시안 D: B + C — 건별·월·분기 단위, 이 평형의 최고~최저 막대와 거래량, 다른 평형 비교(선), 가격/평당가
    자료: hist.js(평형별 전체 거래, 해제 제외) · data.js(평형 목록·기준 시각) */
 (function () {
   'use strict';
   var D = window.APG, H = window.APG_HIST;
   if (!D || !H || !D.cfg) return;
 
-  var VAR = ((location.search.match(/[?&]v=([abc])/i) || [])[1] || 'a').toLowerCase();
+  var VAR = ((location.search.match(/[?&]v=([abcd])/i) || [])[1] || 'a').toLowerCase();
   var END = Date.UTC(+D.asOf.slice(0, 4), +D.asOf.slice(5, 7) - 1, +D.asOf.slice(8, 10));
   var NS = 'http://www.w3.org/2000/svg';
   var RANGES = [['6개월', 6], ['1년', 12], ['3년', 36], ['5년', 60], ['10년', 120], ['전체', 0]];
@@ -93,9 +94,9 @@
     var ctl = this.ctl = h('div', 'ch-ctl');
     box.appendChild(ctl);
     this.seg(ctl, RANGES.map(function (r, k) { return [r[0], k]; }), 'range', '기간');
-    if (VAR === 'b') this.seg(ctl, UNITS.map(function (u) { return [u[0], u[1]]; }), 'unit', '단위');
-    if (VAR === 'c') this.seg(ctl, [['가격', 'price'], ['평당가', 'py']], 'mode', '보기');
-    if (VAR === 'c') { this.chips = h('div', 'ch-chips'); box.appendChild(this.chips); this.makeChips(); }
+    if (VAR === 'b' || VAR === 'd') this.seg(ctl, UNITS.map(function (u) { return [u[0], u[1]]; }), 'unit', '단위');
+    if (VAR === 'c' || VAR === 'd') this.seg(ctl, [['가격', 'price'], ['평당가', 'py']], 'mode', '보기');
+    if (VAR === 'c' || VAR === 'd') { this.chips = h('div', 'ch-chips'); box.appendChild(this.chips); this.makeChips(); }
     this.plot = h('div', 'ch-plot');
     this.tip = h('div', 'ch-tip'); this.tip.hidden = true;
     this.plot.appendChild(this.tip);
@@ -134,7 +135,7 @@
     this.cmp = [];
     // 처음에는 같은 단지에서 평형이 가장 가까운 것 하나를 골라 둔다
     var first = same.slice().sort(function (a, b) { return Math.abs(a.py - g.py) - Math.abs(b.py - g.py); })[0] || near[0];
-    if (first) this.cmp.push({ g: first, c: SLOTS[1] });
+    if (first && VAR === 'c') this.cmp.push({ g: first, c: SLOTS[1] });
     this.chips.appendChild(h('span', 'ch-chips-lab', '비교'));
     var key = h('span', 'chip-key'); key.style.setProperty('--k', SLOTS[0]);
     var me = h('span', 'cmp me'); me.appendChild(key); me.appendChild(document.createTextNode(this.label(g)));
@@ -174,6 +175,7 @@
     this.tip.hidden = true;
     this.msg.textContent = '';
     if (VAR === 'c') return this.drawC(W, t0, t1);
+    if (VAR === 'd') return this.drawD(W, t0, t1, pts);
     // 요약: 기간 안 거래 수 · 최고 · 처음→끝
     if (pts.length) {
       var hi = pts.reduce(function (a, b) { return b.p >= a.p ? b : a; });
@@ -280,6 +282,92 @@
   };
 
   /* 시안 C: 분기 중간값 비교 (가격 또는 평당가) */
+  /* 시안 D: 단위(건별·월·분기)와 보기(가격·평당가)를 따르는 평형별 묶음 */
+  Chart.prototype.seriesU = function () {
+    var self = this, sp = this.span(), u = this.unit, list = [{ g: this.g, c: SLOTS[0] }].concat(this.cmp || []);
+    return list.map(function (it) {
+      var py = it.g.py || 1, val = self.mode === 'py' ? function (p) { return p.p / py; } : function (p) { return p.p; };
+      var pts = trades(it.g.i).filter(function (p) { return p.t >= sp[0] && p.t <= sp[1]; });
+      var bs = u === 'd'
+        ? pts.map(function (p) { var v = val(p); return { k: p.t, t: p.t, t0: p.t, t1: p.t, n: 1, med: v, lo: v, hi: v, label: ymd(p.d), p: p }; })
+        : buckets(pts, u, val);
+      return { g: it.g, c: it.c, name: self.label(it.g), bs: bs };
+    });
+  };
+  Chart.prototype.drawD = function (W, t0, t1, pts) {
+    var small = W < 520, u = this.unit, mode = this.mode, ser = this.seriesU(), many = ser.length > 1;
+    var Hh = small ? 290 : 320, VH = 64;
+    var longest = Math.max.apply(null, ser.map(function (sr) { return sr.name.length; }));
+    var f = frame(W, Hh, [48, many ? Math.min(small ? 100 : 130, 14 + longest * 7.6) : 14, 16, 26 + VH + 12]);
+    var svg = s('svg', { width: W, height: Hh, viewBox: '0 0 ' + W + ' ' + Hh, role: 'img', 'aria-label': this.g.unit + ' ' + this.g.name + ' 가격 흐름과 거래량' + (many ? ', 다른 평형 비교' : '') });
+    var main = ser[0].bs, fmtV = mode === 'py' ? function (v) { return '평당 ' + perPy(v); } : full;
+    if (main.length) {
+      var last = main[main.length - 1];
+      this.sum.textContent = pts.length + '건 · ' + (mode === 'py' ? '최근 평당 ' + perPy(last.med) : '최고 ' + eok(Math.max.apply(null, main.map(function (b) { return b.hi; })))) + (main.length > 1 ? ' · 처음 대비 ' + pct(main[0].med, last.med) : '') + (u !== 'd' ? ' (' + (u === 'm' ? '월' : '분기') + ' 중간값)' : '');
+    }
+    if (pts.length < 2) this.msg.textContent = '이 기간에는 이 평형 거래가 ' + pts.length + '건뿐이에요. 기간을 늘려 보세요.';
+    var vals = [];
+    ser.forEach(function (sr, k) { sr.bs.forEach(function (b) { vals.push(k ? b.med : b.lo, k ? b.med : b.hi); }); });
+    if (!vals.length) { this.plot.insertBefore(svg, this.tip); return; }
+    var unit = mode === 'py' ? 1000 : 10000;
+    var ticks = yTicks(Math.min.apply(null, vals), Math.max.apply(null, vals), unit);
+    var x = scaleX(f, t0, t1), y = scaleY(f, ticks[0], ticks[ticks.length - 1]);
+    axes(svg, f, x, y, ticks, xTicks(t0, t1, W), mode === 'py' ? function (v) { return (Math.round(v / 100) / 100) + '억'; } : eokTick);
+    // 이 평형: 기간마다 최고~최저 막대(월·분기일 때)
+    if (u !== 'd') main.forEach(function (b) {
+      var bw = Math.max(3, Math.min(12, (x(b.t1) - x(b.t0)) * 0.55)), y1 = y(b.hi), hh = Math.max(3, y(b.lo) - y1);
+      s('rect', { x: x(b.t) - bw / 2, y: y1 - (hh === 3 ? 1.5 : 0), width: bw, height: hh, rx: Math.min(2, bw / 2), class: 'band-d' }, svg);
+    });
+    // 선: 비교 평형 먼저, 이 평형을 맨 위에
+    var ends = [];
+    ser.slice().reverse().forEach(function (sr) {
+      if (!sr.bs.length) return;
+      var g = s('g', { style: '--k:' + sr.c }, svg);
+      s('path', { d: sr.bs.map(function (b, k) { return (k ? 'L' : 'M') + x(b.t).toFixed(1) + ',' + y(b.med).toFixed(1); }).join(''), class: 'ln ln-c' + (sr === ser[0] ? '' : ' ln-cmp') }, g);
+      if ((f.R - f.L) / Math.max(1, sr.bs.length) >= 12) sr.bs.forEach(function (b) { s('circle', { cx: x(b.t), cy: y(b.med), r: 3, class: 'dot dot-c' }, g); });
+      var lb = sr.bs[sr.bs.length - 1]; ends.push({ y: y(lb.med), x: x(lb.t), name: sr.name, c: sr.c });
+    });
+    if (main.length) {
+      var top = main.reduce(function (a, b) { return b.hi >= a.hi ? b : a; });
+      this.flag(svg, x(top.t), y(top.hi), '최고 ' + (mode === 'py' ? perPy(top.hi) : eok(top.hi)), f, 'up');
+    }
+    if (many) {
+      ends.sort(function (a, b) { return a.y - b.y; });
+      for (var k = 1; k < ends.length; k++) if (ends[k].y - ends[k - 1].y < 14) ends[k].y = ends[k - 1].y + 14;
+      ends.forEach(function (e) {
+        s('line', { x1: e.x + 4, x2: f.R + 4, y1: e.y, y2: e.y, class: 'lead', style: '--k:' + e.c }, svg);
+        var t = s('text', { x: f.R + 7, y: e.y + 4, class: 'end' }, svg); t.textContent = e.name;
+      });
+    }
+    // 아래 칸: 이 평형 거래량(건별이면 월별 건수)
+    var vb = u === 'd' ? buckets(pts, 'm') : main;
+    var vtop = f.B + 26, vbot = f.H - 6, mx = Math.max.apply(null, vb.map(function (b) { return b.n; }).concat([1]));
+    var l1 = s('text', { x: f.L - 6, y: vtop + 9, 'text-anchor': 'end', class: 'vlab' }, svg); l1.textContent = mx + '건';
+    var l2 = s('text', { x: f.L - 6, y: vbot, 'text-anchor': 'end', class: 'vlab' }, svg); l2.textContent = '거래';
+    s('line', { x1: f.L, x2: f.R, y1: vbot, y2: vbot, class: 'base' }, svg);
+    vb.forEach(function (b) {
+      var a = Math.max(x(Math.max(b.t0, t0)), f.L), z = Math.min(x(Math.min(b.t1, t1)), f.R), w = Math.max(2, (z - a) - 2);
+      var hg = Math.max(2, (vbot - vtop) * b.n / mx);
+      s('rect', { x: (a + z) / 2 - w / 2, y: vbot - hg, width: w, height: hg, rx: Math.min(2, w / 2), class: 'vbar-d' }, svg);
+    });
+    // 마우스·손가락: 그 시점의 평형별 값
+    var at = {}; ser.forEach(function (sr) { sr.bs.forEach(function (b) { (at[b.k] = at[b.k] || { t: b.t, label: b.label }); }); });
+    var stops = Object.keys(at).map(Number).sort(function (a, b) { return a - b; }).map(function (key) {
+      var rows = [], ys = [], sub = '';
+      ser.forEach(function (sr, k) {
+        var b = sr.bs.filter(function (bb) { return bb.k === key; })[0];
+        if (!b) { if (many) rows.push([sr.name, '거래 없음', sr.c]); return; }
+        ys.push(y(b.med));
+        rows.push([many ? sr.name : (u === 'd' ? null : '중간값'), fmtV(b.med) + (u !== 'd' ? ' · ' + b.n + '건' : ''), many ? sr.c : null]);
+        if (!k && u !== 'd' && b.n > 1) sub = (many ? sr.name + ' ' : '') + '최고 ' + fmtV(b.hi) + ' · 최저 ' + fmtV(b.lo);
+        if (!k && u === 'd' && b.p) sub = [b.p.fl !== '' ? b.p.fl + '층' : '', b.p.dong ? b.p.dong + '동' : '', b.p.D ? '직거래' : ''].filter(Boolean).join(' · ');
+      });
+      return { t: at[key].t, ys: ys, head: at[key].label, rows: rows, sub: sub };
+    });
+    this.hover(svg, f, x, stops);
+    this.plot.insertBefore(svg, this.tip);
+  };
+
   Chart.prototype.series = function () {
     var self = this, sp = this.span(), list = [{ g: this.g, c: SLOTS[0] }].concat(this.cmp || []);
     return list.map(function (it) {
@@ -376,7 +464,22 @@
     var self = this, sp = this.span(), wrap = this.tbl; wrap.textContent = '';
     var tb = h('table', 'trades'), thead = h('thead'), tr = h('tr'), tbody = h('tbody');
     function th(t) { var e = h('th', null, t); e.setAttribute('scope', 'col'); tr.appendChild(e); }
-    if (VAR === 'c') {
+    if (VAR === 'd') {
+      var sd = this.seriesU(), u = this.unit, fv = this.mode === 'py' ? perPy : full;
+      th(u === 'd' ? '계약일' : u === 'm' ? '월' : '분기');
+      th(sd[0].name + (u === 'd' ? '' : ' 중간값'));
+      if (u !== 'd') { th('최고'); th('최저'); th('거래'); }
+      sd.slice(1).forEach(function (sr) { th(sr.name); });
+      var keysD = {}; sd.forEach(function (sr) { sr.bs.forEach(function (b) { keysD[b.k] = b.label; }); });
+      Object.keys(keysD).map(Number).sort(function (a, b) { return b - a; }).forEach(function (k) {
+        var r = h('tr'); r.appendChild(h('td', null, keysD[k]));
+        var m = sd[0].bs.filter(function (bb) { return bb.k === k; })[0];
+        r.appendChild(h('td', null, m ? fv(m.med) : ''));
+        if (u !== 'd') { r.appendChild(h('td', null, m ? fv(m.hi) : '')); r.appendChild(h('td', null, m ? fv(m.lo) : '')); r.appendChild(h('td', null, m ? m.n + '건' : '')); }
+        sd.slice(1).forEach(function (sr) { var b = sr.bs.filter(function (bb) { return bb.k === k; })[0]; r.appendChild(h('td', null, b ? fv(b.med) + (u !== 'd' ? ' (' + b.n + '건)' : '') : '')); });
+        tbody.appendChild(r);
+      });
+    } else if (VAR === 'c') {
       var ser = this.series(); th('분기');
       ser.forEach(function (sr) { th(sr.name); });
       var keys = {}; ser.forEach(function (sr) { sr.bs.forEach(function (b) { keys[b.k] = b.label; }); });

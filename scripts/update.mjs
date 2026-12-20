@@ -1,5 +1,6 @@
 // 압구정 실거래 전광판 자료 갱신
 // 국토교통부 아파트 매매 실거래가 상세 자료(강남구 → 압구정동)를 받아 raw/rows.json 을 고치고 site/data.js 를 새로 만든다.
+// 평형별 전체 거래 기록은 site/hist.js 에 따로 담는다(화면에서 '더보기'를 누를 때만 받는 파일).
 // 서울부동산정보광장의 토지거래허가 내역(강남구)도 받아 압구정 1~6구역 지번만 raw/permits.json 에 모은다.
 // 사용법: MOLIT_KEY=인증키 node scripts/update.mjs [auto | 개월수 | all | build | permits]
 //   auto    : 평소 최근 12개월, 월요일(한국 시간)에는 최근 24개월 (계약 몇 달 뒤에 늦게 공개되는 거래까지 잡기 위해)
@@ -16,6 +17,7 @@ const CFG = CONF.cfg;
 const RAW = path.join(ROOT, 'raw/rows.json');
 const PRAW = path.join(ROOT, 'raw/permits.json');
 const OUT = path.join(ROOT, 'site/data.js');
+const HOUT = path.join(ROOT, 'site/hist.js');
 const PERMIT_URL = 'https://land.seoul.go.kr/land/wsklis/getContractList.do';
 const BASE = 'https://apis.data.go.kr/1613000/RTMSDataSvcAptTradeDev/getRTMSDataSvcAptTradeDev';
 const KEY = (process.env.MOLIT_KEY || '').trim();
@@ -91,7 +93,7 @@ function aggregate() {
   const cut = (now.getUTCFullYear() - 1) * 10000 + (now.getUTCMonth() + 1) * 100 + now.getUTCDate();
   const REC = new Map();
   const T = r => [r.p, dt(r), r.f == null ? '' : r.f, r.dong || '', (r.g === '직거래' ? 'D' : '') + (REC.get(r) ? 'H' : '')].join(',');
-  const lines = []; const all = [];
+  const lines = []; const all = []; const hist = [];
   G.forEach(g => {
     const v = g.v.slice().sort((a, b) => dt(a) - dt(b) || a.p - b.p);
     let mx = 0; v.forEach((r, idx) => { REC.set(r, idx > 0 && r.p > mx); if (r.p > mx) mx = r.p; });
@@ -99,11 +101,12 @@ function aggregate() {
     const rec = v.slice(-10).reverse(); const c12 = v.filter(r => dt(r) >= cut).length;
     const line = [g.i, v.length, c12, g.nc, v.length ? v[0].y : '', hi ? T(hi) : '', rec.map(T).join(';'), Object.keys(g.dongs).sort((a, b) => a - b).join('.')].join('|');
     lines.push(line + '|#' + cs(line)); v.forEach(r => all.push([g.i, r]));
+    hist[g.i] = v.map(T).join(';');
   });
   const F = x => x[0] + ',' + T(x[1]) + ',' + (x[1].s || '');
   const feed = all.slice().sort((a, b) => dt(b[1]) - dt(a[1]) || b[1].p - a[1].p).slice(0, 12).map(F);
   const fresh = all.filter(x => x[1].s).sort((a, b) => b[1].s.localeCompare(a[1].s) || dt(b[1]) - dt(a[1]) || b[1].p - a[1].p).slice(0, 30).map(F);
-  return { G, lines, feed, fresh, valid: all.length, cancel, un };
+  return { G, lines, feed, fresh, hist, valid: all.length, cancel, un };
 }
 
 // ── 토지거래허가 내역(서울부동산정보광장 → 강남구) ──────────────────────
@@ -213,7 +216,7 @@ const arr = a => '[\n' + a.map(x => JSON.stringify(x)).join(',\n') + '\n  ]';
 const js = '/* 압구정 실거래 전광판 데이터 — 자동으로 만들어지는 파일입니다(scripts/update.mjs). 직접 고치지 마세요.\n'
   + '   국토교통부 아파트 매매 실거래가 상세 자료(강남구 압구정동), 계약일 기준.\n'
   + '   cfg  : 구역|단지|국토부 단지명|호칭|전용면적㎡|동\n'
-  + '   lines: 번호|유효건수|최근1년건수|해제건수|첫거래연도|최고가|최근거래(최대 5건, ;구분)|등기거래에서 확인된 동|#체크섬\n'
+  + '   lines: 번호|유효건수|최근1년건수|해제건수|첫거래연도|최고가|최근거래(최대 10건, ;구분)|등기거래에서 확인된 동|#체크섬\n'
   + '   거래 : 금액(만원),계약일,층,동,표시(D=직거래, H=계약 당시 신고가)\n'
   + '   feed : 번호,금액,계약일,층,동,표시,뜬 날 (최근 계약 순)   fresh: 같은 형식, 새로 뜬 거래(뜬 날 최신순)\n'
   + '   permits: 서울부동산정보광장 토지거래허가 내역(강남구) 중 압구정 1~6구역, rows = [처리일, 구역, 단지, 결과, 이용목적] (처리일 최신순) */\n'
@@ -229,6 +232,12 @@ const js = '/* 압구정 실거래 전광판 데이터 — 자동으로 만들�
   + '};\n';
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 fs.writeFileSync(OUT, js);
+// 평형별 전체 거래 기록. 기준 시각을 넣지 않아 거래가 바뀔 때만 파일이 달라진다.
+const hjs = '/* 압구정 실거래 전광판 — 평형별 전체 거래 기록(해제 제외). 자동으로 만들어지는 파일입니다(scripts/update.mjs). 직접 고치지 마세요.\n'
+  + '   h[번호]: data.js 의 cfg 번호와 같은 순서. 거래는 계약일이 이른 것부터 ;구분\n'
+  + '   거래 : 금액(만원),계약일,층,동,표시(D=직거래, H=계약 당시 신고가) */\n'
+  + 'window.APG_HIST = {\n  h: ' + arr(A.hist) + '\n};\n';
+fs.writeFileSync(HOUT, hjs);
 if (MODE !== 'build' && MODE !== 'permits') {
   fs.mkdirSync(path.dirname(RAW), { recursive: true });
   const rowsOut = S.rows.map(r => { const o = { ...r }; delete o._g; return o; });

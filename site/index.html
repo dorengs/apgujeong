@@ -178,6 +178,16 @@ details[open] > .row-sum .chev{transform:rotate(-135deg)}
 .trades .won b{font-size:19px}
 .trades .won small{font-size:15px}
 .row-note{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+/* 최근 거래: 5건 → '더보기'를 누르면 열 줄 높이의 칸 안에서 전체 기록을 스크롤 */
+.t-wrap.t-all{overflow-y:auto;-webkit-overflow-scrolling:touch;border-bottom:1px solid var(--line)}
+.t-wrap.t-all .trades thead th{position:sticky;top:0;z-index:1;background:var(--bg);border-bottom:0;box-shadow:inset 0 -1px 0 var(--line)}
+.t-wait td{color:var(--muted);font-size:13px;white-space:normal}
+.more{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:42px;margin:10px 0 0;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.more:hover{border-color:var(--muted)}
+.more small{font-size:12.5px;font-weight:500;color:var(--muted)}
+.more::after{content:"";width:7px;height:7px;margin-left:2px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.more[aria-expanded=true]::after{transform:translateY(2px) rotate(-135deg)}
+.t-hint{margin:6px 0 0;font-size:12px;color:var(--muted);word-break:keep-all}
 .empty{margin:28px 0;padding:20px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center}
 
 /* 안내 */
@@ -351,6 +361,25 @@ details[open] > .row-sum .chev{transform:rotate(-135deg)}
     var f = s.split(',');
     return { p: +f[0], d: f[1], fl: f[2], dong: f[3], flag: f[4] || '' };
   }
+  /* 평형별 전체 거래 기록(hist.js)은 무거워서 필요할 때 한 번만 받는다 */
+  var HIST = (function () {
+    var state = 0, wait = [];
+    function done(ok) { state = ok ? 2 : 0; var H = ok ? window.APG_HIST : null; wait.splice(0).forEach(function (f) { f(H); }); }
+    return {
+      load: function (cb) {
+        if (window.APG_HIST) { cb(window.APG_HIST); return; }
+        wait.push(cb);
+        if (state === 1) return;
+        state = 1;
+        var sc = document.createElement('script');
+        sc.src = 'hist.js?v=' + String(D.asOf || '').replace(/\D/g, '');
+        sc.onload = function () { done(!!window.APG_HIST); };
+        sc.onerror = function () { done(false); };
+        document.head.appendChild(sc);
+      }
+    };
+  })();
+  window.APGHist = HIST;
   var groups = D.cfg.map(function (l, i) {
     var f = l.split('|');
     return { i: i, zone: +f[0], unit: f[1], name: f[3], areas: f[4] ? f[4].split(',').map(Number) : [], dong: f[5] || '', n: 0, n12: 0, nc: 0, high: null, recent: [] };
@@ -541,7 +570,8 @@ details[open] > .row-sum .chev{transform:rotate(-135deg)}
       ['계약일', '금액', '층', '동', '비고'].forEach(function (h) { var th = el('th', null, h); th.setAttribute('scope', 'col'); hr.appendChild(th); });
       var thead = el('thead'); thead.appendChild(hr); tb.appendChild(thead);
       var tbody = el('tbody');
-      g.recent.forEach(function (t) {
+      var SHOW = 5;
+      var tradeRow = function (t) {
         var tr = el('tr');
         tr.appendChild(el('td', null, ymd(t.d)));
         var td = el('td'); td.appendChild(won(t.p)); tr.appendChild(td);
@@ -551,9 +581,60 @@ details[open] > .row-sum .chev{transform:rotate(-135deg)}
         if (t.flag.indexOf('H') >= 0) note.appendChild(el('span', 'chip chip-up', '당시 신고가'));
         if (t.flag.indexOf('D') >= 0) { if (note.firstChild) note.appendChild(document.createTextNode(' ')); note.appendChild(el('span', 'chip', '직거래')); }
         tr.appendChild(note);
-        tbody.appendChild(tr);
-      });
+        return tr;
+      };
+      var fill = function (list) { tbody.textContent = ''; list.forEach(function (t) { tbody.appendChild(tradeRow(t)); }); };
+      fill(g.recent.slice(0, SHOW));
       tb.appendChild(tbody); wrap.appendChild(tb); body.appendChild(wrap);
+      if (g.n > SHOW) {
+        /* 처음에는 5건. '더보기'를 누르면 10건이 보이는 높이의 칸이 되고, 그 안에서 내려가며 2006년 거래까지 본다 */
+        var more = el('button', 'more'); more.type = 'button';
+        var hint = el('p', 't-hint', '표 안에서 아래로 내리면 2006년 거래까지 볼 수 있습니다.'); hint.hidden = true;
+        var open = false;
+        var paint = function () {
+          more.textContent = open ? '접기' : '더보기';
+          if (!open) more.appendChild(el('small', null, '전체 ' + g.n.toLocaleString('ko-KR') + '건'));
+          more.setAttribute('aria-expanded', String(open));
+        };
+        /* 열 줄 반에서 자른다: 다음 줄이 반쯤 보여서 더 있다는 걸 알 수 있다 */
+        var fit = function () {
+          var rows = tbody.rows;
+          if (!open || rows.length <= 10) { wrap.style.maxHeight = ''; return; }
+          var hh = tb.tHead.offsetHeight;
+          for (var k = 0; k < 10; k++) hh += rows[k].offsetHeight;
+          wrap.style.maxHeight = Math.round(hh + rows[10].offsetHeight * 0.55) + 'px';
+        };
+        /* 받아 온 전체 기록과 화면의 최근 10건을 합친다(전체 기록이 한발 늦게 올라와 있어도 최근 10건은 그대로) */
+        var merge = function (all) {
+          var left = {}, oldest = g.recent[g.recent.length - 1].d;
+          g.recent.forEach(function (t) { var k = [t.p, t.d, t.fl, t.dong].join(','); left[k] = (left[k] || 0) + 1; });
+          var rest = all.filter(function (t) {
+            var k = [t.p, t.d, t.fl, t.dong].join(',');
+            if (left[k]) { left[k]--; return false; }
+            return t.d <= oldest;
+          });
+          return g.recent.concat(rest);
+        };
+        more.addEventListener('click', function () {
+          open = !open; paint();
+          wrap.classList.toggle('t-all', open);
+          if (!open) { fill(g.recent.slice(0, SHOW)); wrap.scrollTop = 0; hint.hidden = true; fit(); return; }
+          fill(g.recent);
+          if (g.n <= g.recent.length) { fit(); return; }
+          var waitRow = el('tr', 't-wait'), wtd = el('td', null, '이전 거래를 불러오는 중입니다…');
+          wtd.colSpan = 5; waitRow.appendChild(wtd); tbody.appendChild(waitRow);
+          hint.hidden = false; fit();
+          HIST.load(function (H) {
+            if (!open) return;
+            var str = H && H.h && H.h[g.i];
+            if (!str) { wtd.textContent = '이전 거래를 불러오지 못했습니다. 접었다가 다시 눌러 주세요.'; return; }
+            var top = wrap.scrollTop;
+            fill(merge(str.split(';').map(trade).reverse()));
+            fit(); wrap.scrollTop = top;
+          });
+        });
+        paint(); body.appendChild(more); body.appendChild(hint);
+      }
     }
     var cnt = g.n
       ? '2006년 이후 ' + g.n.toLocaleString('ko-KR') + '건 · 최근 1년 ' + g.n12 + '건' + (g.nc ? ' · 해제 ' + g.nc + '건 제외' : '')

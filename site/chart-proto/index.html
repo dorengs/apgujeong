@@ -172,6 +172,16 @@ details[open] > .row-sum .chev{transform:rotate(-135deg)}
 .trades .won b{font-size:19px}
 .trades .won small{font-size:15px}
 .row-note{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+/* 최근 거래: 5건 → '더보기'를 누르면 열 줄 높이의 칸 안에서 전체 기록을 스크롤 */
+.t-wrap.t-all{overflow-y:auto;-webkit-overflow-scrolling:touch;border-bottom:1px solid var(--line)}
+.t-wrap.t-all .trades thead th{position:sticky;top:0;z-index:1;background:var(--bg);border-bottom:0;box-shadow:inset 0 -1px 0 var(--line)}
+.t-wait td{color:var(--muted);font-size:13px;white-space:normal}
+.more{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:42px;margin:10px 0 0;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.more:hover{border-color:var(--muted)}
+.more small{font-size:12.5px;font-weight:500;color:var(--muted)}
+.more::after{content:"";width:7px;height:7px;margin-left:2px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.more[aria-expanded=true]::after{transform:translateY(2px) rotate(-135deg)}
+.t-hint{margin:6px 0 0;font-size:12px;color:var(--muted);word-break:keep-all}
 .empty{margin:28px 0;padding:20px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center}
 
 /* 안내 */
@@ -266,6 +276,53 @@ details[open] > .row-sum .chev{transform:rotate(-135deg)}
 .ch-tbl{margin-top:6px;font-size:13px}
 .ch-tbl summary{cursor:pointer;color:var(--muted);font-size:12.5px;padding:4px 0}
 .ch-tbl .t-wrap{max-height:280px;overflow:auto}
+/* ── E안: 실거래 점 + 추세선 ── */
+:root{--down:#2456c9;--pt-op:.5;--vol-op:.4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--down:#86abff;--pt-op:.72;--vol-op:.6}}
+:root[data-theme="dark"]{--down:#86abff;--pt-op:.72;--vol-op:.6}
+.ch-e .ch-head{display:block;margin-bottom:10px}
+.ch-e .ch-title{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:3px}
+.ch-now{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.ch-now .won .pre{font-size:14px;margin:0 2px 0 0}
+.ch-cap{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ch-stats{display:flex;flex-wrap:wrap;gap:3px 14px;margin-top:5px;font-size:13px;font-variant-numeric:tabular-nums}
+.ch-stats .st{white-space:nowrap}
+.ch-stats .st b{font-weight:700}
+.ch-stats .st i{font-style:normal;color:var(--muted);margin-left:5px}
+.ch-stats .up b{color:var(--up)}
+.ch-stats .down b{color:var(--down)}
+.seg button:disabled{opacity:.38;cursor:default}
+.ch-read{min-height:44px;margin:0 0 6px;padding:6px 9px;border-radius:8px;background:var(--bg);font-size:12.5px;line-height:1.45}
+.ch-read .rd-hint{color:var(--muted)}
+.rd-1,.rd-2{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 8px;font-variant-numeric:tabular-nums}
+.rd-1 b{font-size:14.5px}
+.rd-d,.rd-m,.rd-2{color:var(--muted)}
+.rd-2 b{color:var(--ink);font-weight:600}
+.rd-i{white-space:nowrap}
+.line-key{display:inline-block;width:12px;height:2px;border-radius:2px;background:var(--k);vertical-align:middle;margin-right:4px}
+.ch-e .ch-tip{max-width:340px;padding:8px 11px}
+.ch-e .ch-tip .rd-1{margin-bottom:2px}
+.ch-e .ch-tip .rd-2{display:block}
+.ch-e .ch-tip .rd-i{display:block}
+.ch-e .pt{fill:var(--s1);opacity:var(--pt-op)}
+.ch-e .pt-x{fill:var(--surface);stroke:var(--muted);stroke-width:1.2}
+.ch-e .tr{fill:none;stroke:var(--k);stroke-width:2.25;stroke-linejoin:round;stroke-linecap:round}
+.ch-e .tr-cmp{stroke-width:2}
+.ch-e .tr-gap{fill:none;stroke:var(--k);stroke-width:1.6;stroke-dasharray:1 4.5;stroke-linecap:round}
+.ch-e .cv{fill:var(--k)}
+.ch-e .pk{fill:var(--surface);stroke:var(--s1);stroke-width:2}
+.ch-e .pt-last{fill:var(--s1);stroke:var(--surface);stroke-width:2}
+.ch-e .vb{fill:var(--s1);opacity:var(--vol-op)}
+.ch-e .vb-wip{opacity:1}
+.ch-e .hatch-bg{fill:var(--s1);opacity:.13}
+.ch-e .hatch-ln{stroke:var(--s1);stroke-width:1.7;opacity:.8}
+.ch-e .hit{outline:none}
+.ch-e .ch-plot.kb{outline:2px solid var(--up);outline-offset:3px;border-radius:6px}
+.ch-leg{display:flex;flex-wrap:wrap;gap:3px 14px;margin:8px 0 0;font-size:11.5px;color:var(--muted)}
+.ch-leg span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.ch-leg svg{flex:none;overflow:visible}
+.ch-e .ch-msg:empty{display:none}
+@media (max-width:640px){.proto-bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.proto-bar a,.proto-bar .pb-lab{flex:none}.ch-e .seg button{padding:8px 9px}.ch-e .cmp{padding:7px 11px}.ch-e .ch-chips-lab{box-shadow:6px 0 6px var(--surface)}}
 @media (max-width:640px){.proto-bar .pb-hint{display:none}.ch{padding:12px 10px 8px}.seg button{padding:5px 7px;font-size:12px}.ch-chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin-right:-10px}.cmp{flex:none}}
 </style>
 </head>
@@ -274,13 +331,14 @@ details[open] > .row-sum .chev{transform:rotate(-135deg)}
 
 <nav class="proto-bar" aria-label="그래프 시안 고르기">
   <span class="pb-lab">그래프 시안</span>
+  <a href="?v=e" data-v="e"><b>E</b> 다듬은 안(점+추세선)</a>
   <a href="?v=a" data-v="a"><b>A</b> 건별 꺾은선</a>
   <a href="?v=b" data-v="b"><b>B</b> 월·분기 + 거래량</a>
   <a href="?v=c" data-v="c"><b>C</b> 평형 비교 · 평당가</a>
   <a href="?v=d" data-v="d"><b>D</b> B+C 합친 안</a>
   <span class="pb-hint">아래에서 아무 평형이나 눌러 보세요</span>
 </nav>
-<script>document.querySelectorAll('.proto-bar a').forEach(function (a) { var v = (location.search.match(/[?&]v=([abcd])/i) || [])[1] || 'a'; if (a.dataset.v === v.toLowerCase()) a.setAttribute('aria-current', 'page'); a.href = a.getAttribute('href') + location.hash; });</script>
+<script>document.querySelectorAll('.proto-bar a').forEach(function (a) { var v = (location.search.match(/[?&]v=([abcde])/i) || [])[1] || 'e'; if (a.dataset.v === v.toLowerCase()) a.setAttribute('aria-current', 'page'); a.href = a.getAttribute('href') + location.hash; });</script>
 
 <main class="wrap">
   <section class="board" aria-labelledby="title">
@@ -356,8 +414,12 @@ details[open] > .row-sum .chev{transform:rotate(-135deg)}
 
 <!-- 열 때마다 최신 자료를 받도록 주소 끝에 시각(분 단위)을 붙인다. 휴대폰·브라우저에 남은 예전 data.js를 쓰지 않게 하려는 것. -->
 <script>document.write('<script src="../data.js?v=' + Math.floor(Date.now() / 60000) + '"><\/script>');</script>
-<script src="hist.js"></script>
-<script src="proto.js"></script>
+<script>
+  (function () {
+    var v = ((location.search.match(/[?&]v=([abcde])/i) || [])[1] || 'e').toLowerCase();
+    document.write(v === 'e' ? '<script src="chart-e.js?v=3"><\/script>' : '<script src="hist-old.js"><\/script><script src="proto.js?v=3"><\/script>');
+  })();
+</script>
 <script>
 (function () {
   var D = window.APG;
@@ -416,6 +478,25 @@ details[open] > .row-sum .chev{transform:rotate(-135deg)}
     var f = s.split(',');
     return { p: +f[0], d: f[1], fl: f[2], dong: f[3], flag: f[4] || '' };
   }
+  /* 평형별 전체 거래 기록(hist.js)은 무거워서 필요할 때 한 번만 받는다 */
+  var HIST = (function () {
+    var state = 0, wait = [];
+    function done(ok) { state = ok ? 2 : 0; var H = ok ? window.APG_HIST : null; wait.splice(0).forEach(function (f) { f(H); }); }
+    return {
+      load: function (cb) {
+        if (window.APG_HIST) { cb(window.APG_HIST); return; }
+        wait.push(cb);
+        if (state === 1) return;
+        state = 1;
+        var sc = document.createElement('script');
+        sc.src = '../hist.js?v=' + String(D.asOf || '').replace(/\D/g, '');
+        sc.onload = function () { done(!!window.APG_HIST); };
+        sc.onerror = function () { done(false); };
+        document.head.appendChild(sc);
+      }
+    };
+  })();
+  window.APGHist = HIST;
   var groups = D.cfg.map(function (l, i) {
     var f = l.split('|');
     return { i: i, zone: +f[0], unit: f[1], name: f[3], areas: f[4] ? f[4].split(',').map(Number) : [], dong: f[5] || '', n: 0, n12: 0, nc: 0, high: null, recent: [] };
@@ -606,7 +687,8 @@ details[open] > .row-sum .chev{transform:rotate(-135deg)}
       ['계약일', '금액', '층', '동', '비고'].forEach(function (h) { var th = el('th', null, h); th.setAttribute('scope', 'col'); hr.appendChild(th); });
       var thead = el('thead'); thead.appendChild(hr); tb.appendChild(thead);
       var tbody = el('tbody');
-      g.recent.forEach(function (t) {
+      var SHOW = 5;
+      var tradeRow = function (t) {
         var tr = el('tr');
         tr.appendChild(el('td', null, ymd(t.d)));
         var td = el('td'); td.appendChild(won(t.p)); tr.appendChild(td);
@@ -616,9 +698,60 @@ details[open] > .row-sum .chev{transform:rotate(-135deg)}
         if (t.flag.indexOf('H') >= 0) note.appendChild(el('span', 'chip chip-up', '당시 신고가'));
         if (t.flag.indexOf('D') >= 0) { if (note.firstChild) note.appendChild(document.createTextNode(' ')); note.appendChild(el('span', 'chip', '직거래')); }
         tr.appendChild(note);
-        tbody.appendChild(tr);
-      });
+        return tr;
+      };
+      var fill = function (list) { tbody.textContent = ''; list.forEach(function (t) { tbody.appendChild(tradeRow(t)); }); };
+      fill(g.recent.slice(0, SHOW));
       tb.appendChild(tbody); wrap.appendChild(tb); body.appendChild(wrap);
+      if (g.n > SHOW) {
+        /* 처음에는 5건. '더보기'를 누르면 10건이 보이는 높이의 칸이 되고, 그 안에서 내려가며 2006년 거래까지 본다 */
+        var more = el('button', 'more'); more.type = 'button';
+        var hint = el('p', 't-hint', '표 안에서 아래로 내리면 2006년 거래까지 볼 수 있습니다.'); hint.hidden = true;
+        var open = false;
+        var paint = function () {
+          more.textContent = open ? '접기' : '더보기';
+          if (!open) more.appendChild(el('small', null, '전체 ' + g.n.toLocaleString('ko-KR') + '건'));
+          more.setAttribute('aria-expanded', String(open));
+        };
+        /* 열 줄 반에서 자른다: 다음 줄이 반쯤 보여서 더 있다는 걸 알 수 있다 */
+        var fit = function () {
+          var rows = tbody.rows;
+          if (!open || rows.length <= 10) { wrap.style.maxHeight = ''; return; }
+          var hh = tb.tHead.offsetHeight;
+          for (var k = 0; k < 10; k++) hh += rows[k].offsetHeight;
+          wrap.style.maxHeight = Math.round(hh + rows[10].offsetHeight * 0.55) + 'px';
+        };
+        /* 받아 온 전체 기록과 화면의 최근 10건을 합친다(전체 기록이 한발 늦게 올라와 있어도 최근 10건은 그대로) */
+        var merge = function (all) {
+          var left = {}, oldest = g.recent[g.recent.length - 1].d;
+          g.recent.forEach(function (t) { var k = [t.p, t.d, t.fl, t.dong].join(','); left[k] = (left[k] || 0) + 1; });
+          var rest = all.filter(function (t) {
+            var k = [t.p, t.d, t.fl, t.dong].join(',');
+            if (left[k]) { left[k]--; return false; }
+            return t.d <= oldest;
+          });
+          return g.recent.concat(rest);
+        };
+        more.addEventListener('click', function () {
+          open = !open; paint();
+          wrap.classList.toggle('t-all', open);
+          if (!open) { fill(g.recent.slice(0, SHOW)); wrap.scrollTop = 0; hint.hidden = true; fit(); return; }
+          fill(g.recent);
+          if (g.n <= g.recent.length) { fit(); return; }
+          var waitRow = el('tr', 't-wait'), wtd = el('td', null, '이전 거래를 불러오는 중입니다…');
+          wtd.colSpan = 5; waitRow.appendChild(wtd); tbody.appendChild(waitRow);
+          hint.hidden = false; fit();
+          HIST.load(function (H) {
+            if (!open) return;
+            var str = H && H.h && H.h[g.i];
+            if (!str) { wtd.textContent = '이전 거래를 불러오지 못했습니다. 접었다가 다시 눌러 주세요.'; return; }
+            var top = wrap.scrollTop;
+            fill(merge(str.split(';').map(trade).reverse()));
+            fit(); wrap.scrollTop = top;
+          });
+        });
+        paint(); body.appendChild(more); body.appendChild(hint);
+      }
     }
     var cnt = g.n
       ? '2006년 이후 ' + g.n.toLocaleString('ko-KR') + '건 · 최근 1년 ' + g.n12 + '건' + (g.nc ? ' · 해제 ' + g.nc + '건 제외' : '')

@@ -3,10 +3,10 @@
    시안 B: 건별·월·분기 단위 선택 + 가격 범위(최고~최저) + 아래 거래량 막대(주식 차트처럼 두 칸)
    시안 C: 같은 단지 다른 평형·비슷한 평형과 비교 + 가격/평당가 전환 (분기 중간값)
    시안 D: B + C — 건별·월·분기 단위, 이 평형의 최고~최저 막대와 거래량, 다른 평형 비교(선), 가격/평당가
-   자료: hist.js(평형별 전체 거래, 해제 제외) · data.js(평형 목록·기준 시각) */
+   자료: hist-old.js(평형별 전체 거래를 2026-12-19에 얼려 둔 것. 다듬은 E안은 chart-e.js) · data.js(평형 목록·기준 시각) */
 (function () {
   'use strict';
-  var D = window.APG, H = window.APG_HIST;
+  var D = window.APG, H = window.APG_HIST_OLD;
   if (!D || !H || !D.cfg) return;
 
   var VAR = ((location.search.match(/[?&]v=([abcd])/i) || [])[1] || 'a').toLowerCase();

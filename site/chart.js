@@ -1,6 +1,7 @@
 /* 실거래 전광판 — 평형별 가격 흐름 그래프(실거래 점 + 추세선). 평형을 펼치면 최근 거래 아래에 나온다.
    점   = 실거래 한 건
    선   = 그 거래 앞뒤 3개월 거래의 중간값(추세). 6개월 넘게 거래가 없던 구간은 점선으로 잇는다.
+   고리 = 기간 최고가, 진한 점 = 직전(가장 최근) 거래. 둘 다 금액을 적는다.
    회색 빈 점 = 직거래이거나 주변 시세(앞뒤 1년 중간값)의 60%에 못 미치는 거래. 선·축·요약 계산에서 뺀다.
    아래 막대 = 거래 수. 신고 기한(30일)이 안 지난 기간은 빗금.
    자료: hist.js(평형별 전체 거래, 평형을 처음 펼칠 때 받음) · data.js(평형 목록·기준 시각) */
@@ -327,11 +328,43 @@
     /* 최고가와 최근 거래 표시 */
     if (ok.length) {
       var top = ok.reduce(function (a, b) { return b.p >= a.p ? b : a; }), last = ok[ok.length - 1];
-      if (last !== top) s('circle', { cx: last._x, cy: last._y, r: 4.2, class: 'pt-last' }, svg);
-      s('circle', { cx: top._x, cy: top._y, r: 5, class: 'pk' }, svg);
-      var text = '최고 ' + (mode === 'py' ? perPy(top.p / k) : eok(top.p)), tw = text.length * 7.4 + 6;
-      var tx = Math.min(Math.max(top._x, f.L + tw / 2), f.R - tw / 2);
-      var fl = s('text', { x: tx, y: Math.max(11, top._y - 10), 'text-anchor': 'middle', class: 'flag' }, svg); fl.textContent = text;
+      var amount = function (p) { return mode === 'py' ? perPy(p.p / k) : eok(p.p); };
+      /* 글자 자리: 점 위(up)·아래(down)·왼쪽(left). 그래프 밖으로 나가지 않게 맞춘다. */
+      var place = function (text, px, py, side) {
+        var tw = text.length * 7.4 + 6;
+        if (side === 'left') return { text: text, x: px - 9, y: py + 4, anchor: 'end', a: px - 9 - tw, b: px - 9, t: py - 8, u: py + 7 };
+        var tx = Math.min(Math.max(px, f.L + tw / 2), f.R - tw / 2), ty = side === 'down' ? py + 18 : Math.max(11, py - 10);
+        return { text: text, x: tx, y: ty, anchor: 'middle', a: tx - tw / 2, b: tx + tw / 2, t: ty - 11, u: ty + 3 };
+      };
+      var put = function (o) { var e = s('text', { x: o.x, y: o.y, 'text-anchor': o.anchor, class: 'flag' }, svg); e.textContent = o.text; };
+      if (last === top) {
+        s('circle', { cx: top._x, cy: top._y, r: 5, class: 'pk' }, svg);
+        put(place('최고·직전 ' + amount(top), top._x, top._y, 'up'));
+      } else {
+        s('circle', { cx: last._x, cy: last._y, r: 4.2, class: 'pt-last' }, svg);
+        s('circle', { cx: top._x, cy: top._y, r: 5, class: 'pk' }, svg);
+        var pkL = place('최고 ' + amount(top), top._x, top._y, 'up');
+        /* 직전 거래 금액: 세 자리 가운데 점과 선을 가장 덜 가리는 곳. 최고 글자와 겹치는 자리는 쓰지 않는다. */
+        var busy = [];
+        ok.concat(exs).forEach(function (p) { if (p !== last) busy.push([p._x, p._y]); });
+        ser.forEach(function (sr) {
+          var v = (sr.tr.before ? [sr.tr.before] : []).concat(sr.tr.inside);
+          for (var n2 = 1; n2 < v.length; n2++) {
+            var x0 = x(v[n2 - 1].t), y0 = y(v[n2 - 1].v), x1 = x(v[n2].t), y1 = y(v[n2].v), steps = Math.max(1, Math.ceil(Math.sqrt((x1 - x0) * (x1 - x0) + (y1 - y0) * (y1 - y0)) / 5));
+            for (var q = 0; q <= steps; q++) busy.push([x0 + (x1 - x0) * q / steps, y0 + (y1 - y0) * q / steps]);
+          }
+        });
+        var lastL = null, bestScore = 1e9;
+        ['up', 'down', 'left'].forEach(function (side, rank) {
+          var o = place('직전 ' + amount(last), last._x, last._y, side);
+          if ((o.a < pkL.b && o.b > pkL.a && o.t < pkL.u && o.u > pkL.t) || o.u > f.B - 1 || o.a < f.L + 2 || (side === 'up' && last._y - 10 < 11)) return;
+          var n3 = 0;
+          busy.forEach(function (pt) { if (pt[0] > o.a - 2 && pt[0] < o.b + 2 && pt[1] > o.t - 2 && pt[1] < o.u + 2) n3++; });
+          var score = n3 * 10 + rank;
+          if (score < bestScore) { bestScore = score; lastL = o; }
+        });
+        put(pkL); put(lastL || place('직전 ' + amount(last), last._x, last._y, 'up'));
+      }
     }
     /* 선 끝 이름표(넓은 화면에서 비교할 때). 좁은 화면에서는 위의 칩이 범례 구실을 한다. */
     if (many && !small) {

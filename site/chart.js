@@ -3,6 +3,7 @@
    선   = 그 거래 앞뒤 3개월 거래의 중간값(추세). 6개월 넘게 거래가 없던 구간은 점선으로 잇는다.
    고리 = 기간 최고가, 진한 점 = 직전(가장 최근) 거래. 둘 다 금액을 적는다.
    회색 빈 점 = 직거래이거나 주변 시세(앞뒤 1년 중간값)의 60%에 못 미치는 거래. 선·축·요약 계산에서 뺀다.
+   바탕에는 '연세부동산중개법인(주)' 워터마크를 흐리게 깐다(무단 도용 방지).
    아래 막대 = 거래 수. 신고 기한(30일)이 안 지난 기간은 빗금.
    자료: hist.js(평형별 전체 거래, 평형을 처음 펼칠 때 받음) · data.js(평형 목록·기준 시각) */
 (function () {
@@ -15,6 +16,7 @@
   var NS = 'http://www.w3.org/2000/svg';
   var RANGES = [['6개월', 6], ['1년', 12], ['3년', 36], ['5년', 60], ['10년', 120], ['전체', 0]];
   var SLOTS = ['var(--s1)', 'var(--s2)', 'var(--s3)'];
+  var WATERMARK = '연세부동산중개법인(주)';
   var H = null, uid = 0, byKeyboard = false;
   document.addEventListener('keydown', function (e) { if (e.key === 'Tab' || e.key.indexOf('Arrow') === 0) byKeyboard = true; }, true);
   document.addEventListener('pointerdown', function () { byKeyboard = false; }, true);
@@ -293,6 +295,13 @@
       var t = s('text', { x: xx, y: f.B + 17, 'text-anchor': 'middle' }, ax); t.textContent = tk.l;
     });
 
+    /* 워터마크: 화면을 갈무리해 가져가도 출처가 남게 그래프 바탕에 흐리게 깐다. 넓은 화면에서는 잘라 내기 어렵게 여러 번. */
+    var pw = f.R - f.L, wmSize = Math.max(15, Math.min(30, pw / 11.5)), wmN = Math.max(1, Math.floor(pw / (wmSize * 13.5)));
+    var wmG = s('g', { class: 'wm', 'aria-hidden': 'true' }, svg);
+    for (var wi = 0; wi < wmN; wi++) {
+      var wt = s('text', { x: f.L + pw * (wi + 0.5) / wmN, y: (f.T + f.B) / 2 + wmSize * 0.35, 'text-anchor': 'middle', 'font-size': wmSize.toFixed(1) }, wmG);
+      wt.textContent = WATERMARK;
+    }
     var marks = s('g', { 'clip-path': 'url(#' + id + 'c)' }, svg);
     var hasGap = false, ends = [];
     function drawTrend(sr, main) {

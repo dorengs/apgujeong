@@ -277,9 +277,9 @@ details[open] > .row-sum .chev{transform:rotate(-135deg)}
 .ch-tbl summary{cursor:pointer;color:var(--muted);font-size:12.5px;padding:4px 0}
 .ch-tbl .t-wrap{max-height:280px;overflow:auto}
 /* ── E안: 실거래 점 + 추세선 ── */
-:root{--down:#2456c9;--pt-op:.5;--vol-op:.4;--wm-op:.085}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--down:#86abff;--pt-op:.72;--vol-op:.6;--wm-op:.11}}
-:root[data-theme="dark"]{--down:#86abff;--pt-op:.72;--vol-op:.6;--wm-op:.11}
+:root{--down:#2456c9;--pt-op:.5;--vol-op:.4;--wm-op:.06}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--down:#86abff;--pt-op:.72;--vol-op:.6;--wm-op:.08}}
+:root[data-theme="dark"]{--down:#86abff;--pt-op:.72;--vol-op:.6;--wm-op:.08}
 .ch-e .ch-head{display:block;margin-bottom:10px}
 .ch-e .ch-title{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:3px}
 .ch-now{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
@@ -317,7 +317,7 @@ details[open] > .row-sum .chev{transform:rotate(-135deg)}
 .ch-e .hatch-bg{fill:var(--s1);opacity:.13}
 .ch-e .hatch-ln{stroke:var(--s1);stroke-width:1.7;opacity:.8}
 .ch-e .hit{outline:none}
-.ch-plot .wm text{font-weight:800;fill:var(--ink);opacity:var(--wm-op);letter-spacing:.02em;pointer-events:none;-webkit-user-select:none;user-select:none}
+.ch-plot .wm{fill:var(--ink);opacity:var(--wm-op);pointer-events:none}
 .ch-e .ch-plot.kb{outline:2px solid var(--up);outline-offset:3px;border-radius:6px}
 .ch-leg{display:flex;flex-wrap:wrap;gap:3px 14px;margin:8px 0 0;font-size:11.5px;color:var(--muted)}
 .ch-leg span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
@@ -418,7 +418,7 @@ details[open] > .row-sum .chev{transform:rotate(-135deg)}
 <script>
   (function () {
     var v = ((location.search.match(/[?&]v=([abcde])/i) || [])[1] || 'e').toLowerCase();
-    document.write(v === 'e' ? '<script src="../chart.js?v=20261221"><\/script>' : '<script src="hist-old.js"><\/script><script src="proto.js?v=3"><\/script>');
+    document.write(v === 'e' ? '<script src="../chart.js?v=20261221b"><\/script>' : '<script src="hist-old.js"><\/script><script src="proto.js?v=3"><\/script>');
   })();
 </script>
 <script>

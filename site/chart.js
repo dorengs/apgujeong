@@ -297,6 +297,7 @@
     /* 워터마크: 화면을 갈무리해 가져가도 출처가 남게, 회사 로고 글씨를 그래프 한가운데에 크고 흐리게 깐다(자료 뒤쪽). */
     var pw = f.R - f.L, wmW = Math.min(640, Math.max(pw * 0.62, Math.min(pw * 0.9, 260))), wmK = wmW / WM.w;
     s('path', { d: WM.d, 'fill-rule': 'evenodd', class: 'wm', 'aria-hidden': 'true',
+      style: 'fill:var(--ink,#2a211b);opacity:var(--wm-op,.06);pointer-events:none',   /* 화면 파일이 예전 것이어도 흐리게 나오도록 여기에 직접 적는다 */
       transform: 'translate(' + (f.L + (pw - wmW) / 2).toFixed(1) + ',' + ((f.T + f.B) / 2 - WM.h * wmK / 2).toFixed(1) + ') scale(' + wmK.toFixed(4) + ')' }, svg);
     var marks = s('g', { 'clip-path': 'url(#' + id + 'c)' }, svg);
     var hasGap = false, ends = [];

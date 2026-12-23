@@ -763,7 +763,7 @@ function goZone(z){ui.zone=z;if(hasUnits(z))ui.uz=z;var d=zoneOf(z);
   else if(d){st.cx=d.c[0];st.cz=d.c[1];st.dist=Math.max(760,Math.sqrt(d.area)*2.7);st.pitch=0.6;}
   else{st.cx=30*K2;st.cz=20*K2;st.dist=1400;st.yaw=0.5;st.pitch=0.42;}
   mode('over');render();hud();if(isM()&&!hasUnits(z))setSheet(false);}
-function buildZones(){var bx=$('zones');bx.innerHTML='';[0,1,2,3,4,5,6].forEach(function(z){var b=el('button',null,z?z+'구역':'전체');b.type='button';press(b,ui.zone===z);b.onclick=function(){goZone(z);};bx.appendChild(b);});}
+function buildZones(){['zones','zbar'].forEach(function(id){var bx=$(id);if(!bx)return;bx.innerHTML='';[0,1,2,3,4,5,6].forEach(function(z){var b=el('button',null,z?z+'구역':'전체');b.type='button';press(b,ui.zone===z);b.onclick=function(){goZone(z);};bx.appendChild(b);});});}   // zbar: 휴대폰에서 아래 창을 닫고 볼 때 쓰는 구역 이동 줄
 function zoneInfo(){
   if(ui.zone===0){var a=[2,3].filter(hasUnits).map(function(z){return z+'구역';}),b=[1,2,3,4,5,6].filter(function(z){return !hasUnits(z);}).join('·');
     $('zinfo').innerHTML='<b>구역을 선택하세요</b><p class="k">위 버튼에서 구역을 누르면 그 구역으로 이동합니다.</p><p>'+a.join('과 ')+'은 재건축 후 모습으로, 동과 층을 골라 창가에서 본 한강 조망을 볼 수 있습니다. '+b+'구역은 현재 건물 모습입니다.</p>';return;}

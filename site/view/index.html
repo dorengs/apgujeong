@@ -106,7 +106,7 @@ button[aria-pressed="true"] small{color:#06202b}
 #mzoom{position:absolute;right:6px;bottom:6px;display:flex;gap:4px}
 #mzoom button{padding:1px 8px;min-width:28px;font-size:13px;line-height:1.5;background:rgba(13,27,38,.9)}
 #mini p{margin:6px 2px 0;font-size:11px;color:var(--muted)}
-#menu,#miniBtn,#call2,#sideClose,#hsum,#hudMore{display:none}
+#menu,#miniBtn,#call2,#sideClose,#hsum,#hudMore,#zbar{display:none}
 #brand a{color:inherit;text-decoration:none}
 #brand a.tel span{display:none}
 #toast{position:absolute;left:50%;top:110px;transform:translateX(-50%);max-width:92%;padding:7px 14px;border-radius:999px;background:rgba(13,27,38,.9);color:var(--text);font-size:12px;text-align:center;word-break:keep-all;pointer-events:none;opacity:0;transition:opacity .35s;z-index:30}
@@ -129,6 +129,10 @@ button[aria-pressed="true"] small{color:#06202b}
   /* 위 2줄: 버튼 */
   #top{left:8px;right:8px;top:calc(56px + env(safe-area-inset-top,0px));padding:4px;gap:4px;border-radius:10px}
   #top button{padding:7px 6px;font-size:13px;white-space:nowrap}
+  /* 위 3줄: 구역 이동 (아래 창이 열려 있을 때는 그 안의 구역 버튼을 쓴다) */
+  #zbar{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;left:8px;right:8px;top:calc(102px + env(safe-area-inset-top,0px));padding:4px;border-radius:10px}
+  #zbar button{padding:6px 0;font-size:12px;text-align:center;white-space:nowrap}
+  body.sheet #zbar{display:none}
   #menu{display:inline-block;flex:1.25}
   #mOver,#mUnit{flex:1}
   body.unit #miniBtn{display:inline-block;flex:.7}
@@ -160,10 +164,10 @@ button[aria-pressed="true"] small{color:#06202b}
   #faces button{white-space:nowrap;flex:0 0 auto}
   #faces .sec{display:none}
   /* 작은 배치도: '지도' 버튼으로 켜고 끔 */
-  #mini{width:148px;top:calc(104px + env(safe-area-inset-top,0px));right:8px;padding:5px}
+  #mini{width:148px;top:calc(148px + env(safe-area-inset-top,0px));right:8px;padding:5px}
   #mini p{display:none}
   #mzoom button{padding:0 7px;min-width:24px}
-  #toast{top:calc(110px + env(safe-area-inset-top,0px))}
+  #toast{top:calc(152px + env(safe-area-inset-top,0px))}
 }
 /* 폰을 가로로 들었을 때: 위 띠를 빼고 한 줄, 정보는 왼쪽 아래, 세대 찾기는 오른쪽 */
 @media (max-height:500px) and (orientation:landscape){
@@ -172,8 +176,15 @@ button[aria-pressed="true"] small{color:#06202b}
   #call2{display:inline-flex;align-items:center;padding:7px 10px;border-radius:6px;background:#c9a66b;color:#2b1f14;text-decoration:none;font-weight:600;font-size:13px;white-space:nowrap}
   #hud{right:auto;width:min(58%,460px);bottom:6px}
   #side{left:auto;right:0;top:0;bottom:0;width:min(380px,60%);max-height:none;border-radius:16px 0 0 16px}
+  #zbar{left:8px;right:auto;top:6px;grid-template-columns:repeat(7,auto)}
+  #zbar button{padding:7px 8px}
   #mini{top:52px}
   #toast{top:52px}
+}
+/* 가로가 좁은 폰: 구역 버튼을 한 줄 아래로 */
+@media (max-height:500px) and (orientation:landscape) and (max-width:780px){
+  #zbar{top:50px}
+  #toast{top:94px}
 }
 </style>
 </head>
@@ -193,6 +204,7 @@ button[aria-pressed="true"] small{color:#06202b}
   <button id="miniBtn" type="button" aria-pressed="false">지도</button>
   <a id="call2" href="tel:02-542-3400">📞 전화</a>
 </div>
+<div class="panel" id="zbar" role="group" aria-label="구역 이동"></div>
 
 <div class="panel" id="mini" hidden>
   <div id="mwrap">

@@ -218,8 +218,8 @@ ul.caveats { margin: 0; padding-left: 18px; display: flex; flex-direction: colum
 <div class="wrap">
   <header>
     <h1>주택 보유세 계산기</h1>
-    <p>공시가격으로 올해 낼 재산세와 종합부동산세를 계산합니다. 2026년 9월 수정된 정부 세제개편안이 시행되면 내년(2027년) 세금이 얼마나 달라지는지도 함께 보여줍니다.</p>
-    <div class="basis"><b>기준</b>2026년 현행 지방세법·종합부동산세법 · 2027년분은 2026.11.30 국회 재정경제기획위원회 통과안(정부안대로 의결, 본회의 의결 전)</div>
+    <p>공시가격으로 올해 낼 재산세와 종합부동산세를 계산합니다. 2026년 12월 국회를 통과한 개정 종합부동산세법이 시행되는 내년(2027년)에 세금이 얼마나 달라지는지도 함께 보여줍니다.</p>
+    <div class="basis"><b>기준</b>2026년 현행 지방세법·종합부동산세법 · 2027년분은 2026.12.2 국회 본회의를 통과한 개정 종합부동산세법</div>
   </header>
 
   <!-- yonsei-brand:top:start -->
@@ -287,7 +287,7 @@ ul.caveats { margin: 0; padding-left: 18px; display: flex; flex-direction: colum
               <div class="money"><input type="number" id="res" placeholder="예: 10" min="0" max="80" step="1" inputmode="numeric"><span class="unit">년</span></div>
             </div>
           </div>
-          <p class="subnote">현행은 나이와 보유 기간으로 공제하고, 개편안은 보유 대신 거주 기간을 봅니다.</p>
+          <p class="subnote">현행은 나이와 보유 기간으로 공제합니다. 2027년분은 거주공제와 보유공제의 절반 중 큰 쪽을, 2028년분부터는 거주 기간만 봅니다.</p>
         </fieldset>
 
         <fieldset id="cap-only">
@@ -336,15 +336,15 @@ ul.caveats { margin: 0; padding-left: 18px; display: flex; flex-direction: colum
   </div>
 
   <section class="panel">
-    <h2>개편안이 시행되면 내년 보유세는</h2>
+    <h2>개정법이 시행되면 내년 보유세는</h2>
     <div class="compare" id="compare"></div>
     <p class="diff" id="diff"></p>
     <div class="legend" style="margin-top:12px">
       <span><i style="background:var(--muted)"></i>재산세 등</span>
       <span><i style="background:var(--accent)"></i>종부세 등 (현행법)</span>
-      <span><i style="background:repeating-linear-gradient(135deg,var(--accent) 0 4px,var(--accent-soft) 4px 6px)"></i>종부세 등 (개편안 추정)</span>
+      <span><i style="background:repeating-linear-gradient(135deg,var(--accent) 0 4px,var(--accent-soft) 4px 6px)"></i>종부세 등 (개정법 추정)</span>
     </div>
-    <p class="note">공시가격은 올해와 같다고 가정했습니다. 작년 공시가격을 넣으면 세부담 상한을 반영한 금액과 상한이 없을 때의 금액을 함께 보여줍니다. 내년 계산에는 나이와 보유 기간을 1년씩 더하고, 실거주 1주택이면 거주 기간도 1년 더했습니다. 개편안은 11.30 재경위 통과 내용 중 계산에 들어가는 항목을 반영한 추정치입니다.</p>
+    <p class="note">공시가격은 올해와 같다고 가정했습니다. 작년 공시가격을 넣으면 세부담 상한을 반영한 금액과 상한이 없을 때의 금액을 함께 보여줍니다. 내년 계산에는 나이와 보유 기간을 1년씩 더하고, 실거주 1주택이면 거주 기간도 1년 더했습니다. 2027년분은 12.2 국회를 통과한 개정 종부세법 중 계산에 들어가는 항목을 반영한 추정치이며, 시행령으로 정할 공정시장가액비율(70%)은 국회예산정책처가 밝힌 예정치를 썼습니다.</p>
   </section>
 
   <section class="ref">
@@ -352,7 +352,7 @@ ul.caveats { margin: 0; padding-left: 18px; display: flex; flex-direction: colum
       <h2>종합부동산세 세율 (2026년 현행)</h2>
       <div class="tbl-wrap">
         <table class="rates">
-          <thead><tr><th>과세표준</th><th>2주택 이하</th><th>3주택 이상</th><th>2027 개편안*</th></tr></thead>
+          <thead><tr><th>과세표준</th><th>2주택 이하</th><th>3주택 이상</th><th>2027 개정법*</th></tr></thead>
           <tbody>
             <tr><td class="k">3억원 이하</td><td>0.5%</td><td>0.5%</td><td>0.5%</td></tr>
             <tr><td class="k">6억원 이하</td><td>0.7%</td><td>0.7%</td><td>0.7%</td></tr>
@@ -366,18 +366,18 @@ ul.caveats { margin: 0; padding-left: 18px; display: flex; flex-direction: colum
       </div>
       <div class="tbl-wrap" style="margin-top:18px">
         <table class="rates">
-          <thead><tr><th>항목</th><th>2026 현행</th><th>2027 개편안*</th></tr></thead>
+          <thead><tr><th>항목</th><th>2026 현행</th><th>2027 개정법*</th></tr></thead>
           <tbody>
             <tr><td class="k">기본공제 · 1주택 거주</td><td>12억</td><td>14억</td></tr>
             <tr><td class="k">기본공제 · 1주택 비거주</td><td>12억</td><td>12억 (공시가 14억 이하는 비과세)</td></tr>
-            <tr><td class="k">기본공제 · 다주택</td><td>9억</td><td>4억 + 5억 × 거주주택 비중</td></tr>
+            <tr><td class="k">기본공제 · 다주택</td><td>9억</td><td>4억 + 5억 × 거주주택 비중 (합계 9억 이하는 비과세)</td></tr>
             <tr><td class="k">공정시장가액비율</td><td>60%</td><td>70%</td></tr>
             <tr><td class="k">1주택 세액공제 한도</td><td>없음 (최대 80%)</td><td>800만원 (최대 80%)</td></tr>
             <tr><td class="k">세부담상한</td><td>150%</td><td>150% 유지</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note">* 2026.11.30 국회 재경위를 정부안대로 통과한 내용(본회의 의결 전). '2027 개편안' 칸은 2주택 이하 기준이며, 3주택 이상은 12억원 초과 구간이 2.0~5.0%로 현행과 같습니다. 2028년부터는 주택 수 대신 주택가액 기준의 단일 세율표로 바뀌고, 3주택 이상·조정대상지역 다주택의 공정시장가액비율은 80%가 됩니다. 2028년 세율표(모든 주택 0.5~5.0% 단일 세율)도 발표됐지만, 이 계산기는 2027년까지만 계산합니다.</p>
+      <p class="note">* 2026.12.2 국회 본회의를 통과한 개정 종합부동산세법(정부안대로 의결). '2027 개정법' 칸은 2주택 이하 기준이며, 3주택 이상은 6~12억원 구간이 1.0%에서 1.3%로 오르고 12억원 초과 구간은 2.0~5.0%로 현행과 같습니다. 2028년부터는 주택 수 대신 주택가액 기준의 단일 세율표로 바뀌고, 3주택 이상 등의 공정시장가액비율은 80%가 될 예정입니다(시행령). 2028년 세율표(모든 주택 0.5~5.0% 단일 세율)도 발표됐지만, 이 계산기는 2027년까지만 계산합니다.</p>
     </div>
     <div class="panel">
       <h2>재산세 (주택분)</h2>
@@ -403,7 +403,7 @@ ul.caveats { margin: 0; padding-left: 18px; display: flex; flex-direction: colum
           </tbody>
         </table>
       </div>
-      <p class="note">1주택 특례세율은 2029년 말까지 연장됐습니다. 도시지역분(과세표준의 0.14%)과 지방교육세(재산세의 20%)가 함께 부과됩니다.</p>
+      <p class="note">1주택 특례세율을 2029년 말까지 연장하는 지방세법 개정안이 국회에서 처리 중입니다(2026.12.21 행정안전위원회·법제사법위원회 통과). 이 계산기는 연장을 전제로 계산합니다. 도시지역분(과세표준의 0.14%)과 지방교육세(재산세의 20%)가 함께 부과됩니다.</p>
     </div>
   </section>
 
@@ -411,13 +411,13 @@ ul.caveats { margin: 0; padding-left: 18px; display: flex; flex-direction: colum
     <h2>계산에서 빠진 것</h2>
     <ul class="caveats">
       <li>세부담 상한은 1주택에 한해, 작년 공시가격을 넣었을 때만 반영합니다. 재산세는 과세표준상한(직전 연도 과세표준에 올해 과세표준의 약 5%를 더한 금액까지)을, 종부세는 재산세와 종부세 합계가 전년의 150%를 넘지 않게 하는 세부담상한을 적용합니다. 전년 세액은 입력한 공시가격으로 다시 계산한 추정치라 실제 고지액과 차이가 날 수 있고, 다주택의 상한은 반영하지 않습니다.</li>
-      <li>부부 공동명의 1주택은 각자 9억원씩 공제받거나 1주택자 특례를 선택할 수 있습니다. 개정안은 신청하면 국세청이 두 방식을 비교해 세액이 적은 쪽으로 고지합니다. 이 계산기는 단독명의 기준입니다.</li>
-      <li>취학·근무 등 부득이한 사유로 실제 거주하지 못한 기간은 최대 4년까지 거주기간으로 인정됩니다(재경위에서 정부안 3년을 4년으로 늘림). 해당되면 그 기간을 거주 기간에 더해 넣으세요.</li>
+      <li>부부 공동명의 1주택은 현행법에서 각자 9억원씩 공제받거나 1주택자 특례를 선택합니다. 개정법(2027년분부터)은 실거주면 각 9억원, 비거주면 각 6억원을 공제하고, 국세청이 두 방식 중 세액이 적은 쪽으로 고지합니다. 이 계산기는 단독명의 기준입니다.</li>
+      <li>취학·근무·질병 요양 등 부득이한 사유로 실제 거주하지 못한 기간은, 그 집에서 1년 이상 계속 산 뒤 이사한 경우 최대 4년까지 거주기간으로 인정됩니다(국회에서 정부안 3년을 4년으로 늘림). 해당되면 그 기간을 거주 기간에 더해 넣으세요.</li>
       <li>종부세에서 빼주는 재산세는 법정 산식을 단순화해, 종부세 과세표준에 해당하는 재산세(최고세율 0.4% 구간)로 계산했습니다. 실제 고지액과 몇 만원 차이가 날 수 있습니다.</li>
       <li>상속주택, 일시적 2주택, 지방 저가주택처럼 주택 수에서 빠지는 특례와 임대주택 합산배제, 지역자원시설세는 다루지 않습니다.</li>
-      <li>2027년 1주택 세액공제는 개정안대로 거주공제(5년 20%, 10년 40%, 15년 50%)와 그 절반인 보유공제(10%, 20%, 25%) 중 큰 쪽에 나이 공제를 더하고, 공제액은 800만원까지로 계산했습니다.</li>
+      <li>2027년 1주택 세액공제는 개정법대로 거주공제(5년 20%, 10년 40%, 15년 50%)와 그 절반인 보유공제(10%, 20%, 25%) 중 큰 쪽에 나이 공제를 더하고, 공제액은 800만원까지로 계산했습니다.</li>
     </ul>
-    <p class="sources" style="margin-top:16px">참고: <a href="https://www.tfmedia.co.kr/news/article.html?no=206140" target="_blank" rel="noopener">조세금융신문 · 실거주 1주택 공제 14억</a> · <a href="https://www.tfmedia.co.kr/news/article.html?no=206906" target="_blank" rel="noopener">조세금융신문 · 9.1 수정안</a> · <a href="https://www.dt.co.kr/article/12098097" target="_blank" rel="noopener">디지털타임스 · 11.30 재경위 통과</a> · <a href="https://biz.heraldcorp.com/article/10954443" target="_blank" rel="noopener">헤럴드경제 · 재경위 통과</a> · <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148941752" target="_blank" rel="noopener">정책브리핑 · 재산세 특례 유지</a> · <a href="https://www.tfmedia.co.kr/news/article.html?no=206759" target="_blank" rel="noopener">조세금융신문 · 특례세율 2029년 연장</a> · <a href="https://www.realtyprice.kr" target="_blank" rel="noopener">부동산 공시가격 알리미</a></p>
+    <p class="sources" style="margin-top:16px">참고: <a href="https://www.tfmedia.co.kr/news/article.html?no=206140" target="_blank" rel="noopener">조세금융신문 · 실거주 1주택 공제 14억</a> · <a href="https://www.tfmedia.co.kr/news/article.html?no=206906" target="_blank" rel="noopener">조세금융신문 · 9.1 수정안</a> · <a href="https://www.nabo.go.kr/board/file/down.do?fid=33319816" target="_blank" rel="noopener">국회예산정책처 · 2026년 개정세법 심의 결과</a> · <a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008874938" target="_blank" rel="noopener">SBS · 12.2 국회 통과</a> · <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148941752" target="_blank" rel="noopener">정책브리핑 · 재산세 특례 유지</a> · <a href="https://www.tfmedia.co.kr/news/article.html?no=206759" target="_blank" rel="noopener">조세금융신문 · 특례세율 2029년 연장</a> · <a href="https://www.realtyprice.kr" target="_blank" rel="noopener">부동산 공시가격 알리미</a></p>
   </section>
   <!-- yonsei-brand:bottom:start -->
   <section class="ys-map">
@@ -431,8 +431,8 @@ ul.caveats { margin: 0; padding-left: 18px; display: flex; flex-direction: colum
   <footer class="ys-notice">
     <b>유의사항 및 면책 고지</b>
     <ol>
-      <li>본 계산기는 2026년 현행 지방세법·종합부동산세법과 2026.11.30 국회 재경위 통과안(본회의 의결 전)을 바탕으로 산출한 <b>참고용 추정치</b>이며, 법적 효력이 있는 고지 세액이 아닙니다.</li>
-      <li>실제 고지 세액은 세부담상한, 주택 수 특례, 합산배제 신고 여부 등에 따라 달라질 수 있으며, 2027년 수치는 국회 본회의 의결과 시행령 개정에 따라 변경될 수 있습니다.</li>
+      <li>본 계산기는 2026년 현행 지방세법·종합부동산세법과 2026.12.2 국회 본회의를 통과한 개정 종합부동산세법을 바탕으로 산출한 <b>참고용 추정치</b>이며, 법적 효력이 있는 고지 세액이 아닙니다.</li>
+      <li>실제 고지 세액은 세부담상한, 주택 수 특례, 합산배제 신고 여부 등에 따라 달라질 수 있으며, 2027년 수치는 시행령 개정과 2027년 공시가격에 따라 달라질 수 있습니다.</li>
       <li>계산 과정에서 시스템(인공지능 포함) 또는 사람에 의한 오류·누락이 발생할 수 있으며, 연세부동산중개법인은 계산 결과의 정확성·완전성·최신성을 보증하지 않습니다.</li>
       <li>중요한 의사결정에 활용하실 경우에는 반드시 세무사 등 전문가와 상담하시거나 <a href="https://www.wetax.go.kr" target="_blank" rel="noopener">위택스</a>·<a href="https://www.hometax.go.kr" target="_blank" rel="noopener">국세청 홈택스</a>에서 확인하시기 바랍니다.</li>
       <li>연세부동산중개법인은 고의 또는 중대한 과실이 있는 경우를 제외하고, 본 계산 결과의 이용 또는 이를 근거로 한 판단으로 발생한 손해에 대하여 법적 책임을 지지 않습니다.</li>
@@ -458,7 +458,7 @@ function progressive(base, table) {
   }
   return tax;
 }
-// 2027 개편안 세율표 (정부 세제개편안 상세본 63쪽)
+// 2027 세율표 (2026.12.2 국회 통과 개정 종합부동산세법, 정부안대로 의결)
 const COMP_2_27 = [[3e8, .005], [6e8, .007], [12e8, .013], [25e8, .015], [50e8, .020], [94e8, .027], [Infinity, .035]];
 const COMP_3_27 = [[3e8, .005], [6e8, .007], [12e8, .013], [25e8, .020], [50e8, .030], [94e8, .040], [Infinity, .050]];
 
@@ -491,7 +491,7 @@ function chainBases(prices) {
   });
 }
 
-// year: 2026(현행) | 2027(개편안 추정)
+// year: 2026(현행) | 2027(개정법 추정)
 // cap: { base: 재산세 과세표준상한액, prevTotal: 전년 재산세 + 종부세 } — 1주택에서만 사용
 function compute(p, year, cap) {
   const out = { prop: [], comp: [], chips: [], notes: [] };
@@ -520,10 +520,12 @@ function compute(p, year, cap) {
   let deduct, dedLabel;
   if (one) {
     deduct = reform && houses[0].live ? 14 * EOK : 12 * EOK;
-    dedLabel = reform ? (houses[0].live ? "1주택 거주 · 개편안 14억" : "1주택 비거주 · 12억 유지") : "1세대 1주택 12억";
+    dedLabel = reform ? (houses[0].live ? "1주택 거주 · 개정법 14억" : "1주택 비거주 · 12억 유지") : "1세대 1주택 12억";
   } else {
     if (reform) {
-      const liveSum = houses.filter(h => h.live).reduce((a, h) => a + h.price, 0);
+      // 세대가 실제로 사는 집은 한 채이므로 실거주 체크 중 첫 번째 한 채만 반영
+      const liveHouse = houses.find(h => h.live);
+      const liveSum = liveHouse ? liveHouse.price : 0;
       deduct = 4 * EOK + 5 * EOK * (sum ? liveSum / sum : 0);
       dedLabel = `4억 + 5억 × 거주주택 비중 ${Math.round(liveSum / sum * 100)}%`;
     } else {
@@ -531,19 +533,23 @@ function compute(p, year, cap) {
     }
   }
   const fmv = reform ? .70 : .60;
-  // 개정안: 1세대 1주택은 거주 여부와 관계없이 공시가격 14억원 이하면 과세하지 않음(비거주자도 14억 초과일 때만 12억 공제로 과세)
-  const underLine = reform && one && sum <= 14 * EOK;
+  // 개정법 과세기준: 1세대 1주택은 거주 여부와 관계없이 공시가격 14억원 이하면 과세하지 않음(비거주자도 14억 초과일 때만 12억 공제로 과세).
+  // 그 밖의 경우(다주택)는 공시가격 합계 9억원 이하면 과세하지 않음(공제액이 4억~9억이어도 같음).
+  const underLine = reform && (one ? sum <= 14 * EOK : sum <= 9 * EOK);
   const base = underLine ? 0 : Math.max(0, Math.floor((sum - deduct) * fmv));
   out.comp.push(["공시가격 합계", `${n}주택`, sum]);
   out.comp.push(["기본공제", dedLabel, -Math.min(deduct, sum), "sub"]);
-  out.comp.push(["과세표준", `(합계 − 공제) × 공정시장가액비율 ${Math.round(fmv * 100)}%`, base, "strong"]);
+  out.comp.push(["과세표준", underLine
+    ? `과세기준선(${one ? "1주택 공시가격 14억원" : "공시가격 합계 9억원"}) 이하라 과세하지 않음`
+    : `(합계 − 공제) × 공정시장가액비율 ${Math.round(fmv * 100)}%`, base, "strong"]);
 
   if (base <= 0) {
     out.chips.push(["good", "종부세 대상 아님"]);
     out.compTotal = 0;
     out.core = propTax;
     out.notes.push(underLine && sum > deduct
-      ? "개정안은 1주택이면 거주 여부와 관계없이 공시가격 14억원 이하에 종부세를 매기지 않습니다."
+      ? (one ? "개정법은 1주택이면 거주 여부와 관계없이 공시가격 14억원 이하에 종부세를 매기지 않습니다."
+             : "개정법은 주택이 여러 채여도 공시가격 합계가 9억원 이하면 종부세를 매기지 않습니다.")
       : `공시가격 합계가 기본공제(${korean(deduct)}) 이하라 종부세가 없습니다.`);
     out.total = propTotal;
     return out;
@@ -551,7 +557,7 @@ function compute(p, year, cap) {
 
   const table = reform ? (n >= 3 ? COMP_3_27 : COMP_2_27) : (n >= 3 ? COMP_3 : COMP_2);
   const gross = progressive(base, table);
-  out.comp.push(["산출세액", `${n >= 3 ? "3주택 이상" : "2주택 이하"} 세율${reform ? " · 2027 개정안 세율" : ""}`, gross]);
+  out.comp.push(["산출세액", `${n >= 3 ? "3주택 이상" : "2주택 이하"} 세율${reform ? " · 2027 개정법 세율" : ""}`, gross]);
 
   // 재산세 중복분 공제: 종부세 과세표준분에 대한 재산세(0.4% 구간)를 실제 재산세 비율만큼
   const avgRatio = houses.reduce((a, h) => a + propertyTax(h.price, one).ratio * h.price, 0) / sum;
@@ -566,11 +572,12 @@ function compute(p, year, cap) {
     const rate = Math.min(a + hc, .8);
     let credit = tax * rate;
     let lbl = `나이 ${Math.round(a * 100)}% + ${reform ? "거주·보유" : "보유"} ${Math.round(hc * 100)}%`;
-    if (reform && credit > 8e6) { credit = 8e6; lbl += " · 한도 800만원"; }
+    const creditCapped = reform && credit > 8e6;
+    if (creditCapped) { credit = 8e6; lbl += " · 한도 800만원"; }
     if (rate > 0) {
       out.comp.push(["1세대 1주택 세액공제", lbl, -credit, "sub"]);
       tax -= credit;
-      out.chips.push(["good", `세액공제 ${Math.round(rate * 100)}%`]);
+      out.chips.push(["good", creditCapped ? "세액공제 800만원 한도" : `세액공제 ${Math.round(rate * 100)}%`]);
     }
   }
   // 세부담상한: 재산세 + 종부세가 전년 합계의 150%를 넘으면 넘는 만큼 종부세에서 뺍니다
@@ -619,7 +626,15 @@ function addHouse(price = "", live = false) {
     <div class="hint"></div>`;
   row.querySelector("input[type=text]").value = price;
   row.querySelector("input[type=checkbox]").checked = live;
-  row.querySelector("button").addEventListener("click", () => { row.remove(); render(); });
+  row.querySelector("input[type=checkbox]").addEventListener("change", e => {
+    if (e.target.checked) document.querySelectorAll(".house input[type=checkbox]").forEach(c => { if (c !== e.target) c.checked = false; });
+  });
+  row.querySelector("button").addEventListener("click", () => {
+    row.remove();
+    $("y25").value = $("y24").value = $("y23").value = "";   // 지운 집의 지난 공시가격이 남지 않게
+    resetPick();
+    render();
+  });
   $("houses").appendChild(row);
 }
 
@@ -716,12 +731,12 @@ function render() {
       <div class="val">${korean(x.total)}</div>
     </div>`;
   $("compare").innerHTML = bar(r, "2026년", capOn ? "현행법 · 상한 반영" : "현행법", false)
-    + bar(r27, "2027년", capOn ? "개편안 · 상한 반영" : "개편안 추정", true)
-    + (showRaw ? bar(r27Raw, "상한이 없다면", "개편안 세액 그대로", true) : "");
+    + bar(r27, "2027년", capOn ? "개정법 · 상한 반영" : "개정법 추정", true)
+    + (showRaw ? bar(r27Raw, "상한이 없다면", "개정법 세액 그대로", true) : "");
   const d = r27.total - r.total;
-  $("diff").innerHTML = (Math.abs(d) < MAN ? "개편안이 시행돼도 내년 보유세는 올해와 거의 같습니다."
-    : `개편안이 시행되면 내년 보유세는 올해보다 <b>${korean(d)}</b> ${d > 0 ? "늘어납니다" : "줄어듭니다"} (종부세 ${korean(r.compTotal)} → ${korean(r27.compTotal)}).`)
-    + (showRaw ? ` 세부담상한 때문에 한 번에 오르지 않고, 개편안 세액 <b>${korean(r27Raw.total)}</b>에 닿을 때까지 재산세와 종부세 합계가 해마다 최대 50%씩 오릅니다.` : "");
+  $("diff").innerHTML = (Math.abs(d) < MAN ? "개정법이 시행돼도 내년 보유세는 올해와 거의 같습니다."
+    : `개정법이 시행되면 내년 보유세는 올해보다 <b>${korean(d)}</b> ${d > 0 ? "늘어납니다" : "줄어듭니다"} (종부세 ${korean(r.compTotal)} → ${korean(r27.compTotal)}).`)
+    + (showRaw ? ` 세부담상한 때문에 한 번에 오르지 않고, 개정법 세액 <b>${korean(r27Raw.total)}</b>에 닿을 때까지 재산세와 종부세 합계가 해마다 최대 50%씩 오릅니다.` : "");
 }
 
 const SAMPLES = {

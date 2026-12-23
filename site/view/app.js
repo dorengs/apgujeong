@@ -754,7 +754,9 @@ function buildList(){
 /* 구역 바로가기. 재건축 동 자료가 있는 구역(2구역, 3구역)은 세대 목록을, 나머지는 안내를 보여 준다 */
 var ZNAME={1:'미성1·2차',2:'신현대 9·11·12차',3:'현대1~7·10·13·14차 등(구현대)',4:'현대8차·한양3·4·6차',5:'한양1·2차',6:'한양5·7·8차'};
 function zoneOf(z){for(var i=0;i<BASE.dist.length;i++)if(BASE.dist[i].id===z)return BASE.dist[i];return null;}
-function setSheet(on){$('side').classList.toggle('open',!!on);document.body.classList.toggle('sheet',!!on&&isM());}
+var tipTold=false;
+function setSheet(on){$('side').classList.toggle('open',!!on);document.body.classList.toggle('sheet',!!on&&isM());
+  if(!on&&isM()&&!tipTold&&st.mode==='over'){tipTold=true;setTimeout(function(){toast('한 손가락: 둘러보기 · 두 손가락: 확대·축소 · 건물을 누르면 그 세대 창가로',4500);},600);}}   // 휴대폰: 아래 창을 처음 닫고 지도를 볼 때 손짓 안내
 var tq=0;function toast(m,ms){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tq);tq=setTimeout(function(){t.classList.remove('on');},ms||3500);}
 function goZone(z){ui.zone=z;if(hasUnits(z))ui.uz=z;var d=zoneOf(z);
   if(z===0){st.cx=ALLV.cx;st.cz=ALLV.cz;st.dist=ALLV.dist;st.yaw=ALLV.yaw;st.pitch=ALLV.pitch;}
@@ -762,18 +764,22 @@ function goZone(z){ui.zone=z;if(hasUnits(z))ui.uz=z;var d=zoneOf(z);
   else{st.cx=30*K2;st.cz=20*K2;st.dist=1400;st.yaw=0.5;st.pitch=0.42;}
   mode('over');render();hud();if(isM()&&!hasUnits(z))setSheet(false);}
 function buildZones(){var bx=$('zones');bx.innerHTML='';[0,1,2,3,4,5,6].forEach(function(z){var b=el('button',null,z?z+'구역':'전체');b.type='button';press(b,ui.zone===z);b.onclick=function(){goZone(z);};bx.appendChild(b);});}
-function zoneInfo(){var d=zoneOf(ui.zone);if(!d)return;
+function zoneInfo(){
+  if(ui.zone===0){var a=[2,3].filter(hasUnits).map(function(z){return z+'구역';}),b=[1,2,3,4,5,6].filter(function(z){return !hasUnits(z);}).join('·');
+    $('zinfo').innerHTML='<b>구역을 선택하세요</b><p class="k">위 버튼에서 구역을 누르면 그 구역으로 이동합니다.</p><p>'+a.join('과 ')+'은 재건축 후 모습으로, 동과 층을 골라 창가에서 본 한강 조망을 볼 수 있습니다. '+b+'구역은 현재 건물 모습입니다.</p>';return;}
+  var d=zoneOf(ui.zone);if(!d)return;
   if(d.id===3&&hasUnits(3)){$('zinfo').innerHTML='<b>3구역 재건축 후 · 초안</b><p class="k">통합심의 신청안 단지 배치도 · 26개 동 · 최고 65층 · 5,229세대</p><p>동호수가 정해지기 전이라 동 · 타입(전용㎡) · 층으로 봅니다. 배치도 한 장을 동마다 확대해 읽은 것이라 세대 윤곽이 1m쯤 다를 수 있습니다.</p>';return;}
   var fl=(d.cx||[]).map(function(c){return c[0]+' '+c[1]+'층';}).join(' · ');
   $('zinfo').innerHTML='<b>'+d.id+'구역</b><p class="k">'+ZNAME[d.id]+'</p><p>지금 서 있는 건물 모습입니다. 건물 윤곽은 지도에서 땄습니다.</p><p class="k">넣은 층수: '+fl+'</p><p>구역 넓이는 지도에서 잰 값으로 약 '+Math.round(d.area/100)/100+'만㎡입니다(올림픽대로 쪽 녹지 포함). 재건축 배치도가 확정되면 이 구역의 동·호별 한강 조망을 넣습니다.</p>';}
-function render(){var other=ui.zone!==0&&!hasUnits(ui.zone),info=other||(ui.zone===3&&hasUnits(3)),z3=ui.uz===3;buildZones();$('zinfo').hidden=!info;$('tabsBox').hidden=other;$('listTitle').hidden=other;$('list').hidden=other;if(info)zoneInfo();
+function render(){var other=!hasUnits(ui.zone),info=other||(ui.zone===3&&hasUnits(3)),z3=ui.uz===3;   // 전체(0)와 동 자료가 없는 구역은 안내만, 세대 목록은 구역을 골라야 나온다
+  buildZones();$('zinfo').hidden=!info;$('note').hidden=ui.zone===0&&isM();$('tabsBox').hidden=other;$('listTitle').hidden=other;$('list').hidden=other;if(info)zoneInfo();
   $('tabD').textContent=z3?'동으로 찾기':'동·호로 찾기';$('tabT').textContent=z3?'타입으로 찾기':'평형으로 찾기';var ts=document.querySelector('#paneT .sec');if(ts)ts.textContent=z3?'전용면적 · 세대수(배치도 범례)':'전용면적 · 평형 · 세대수';
   press($('tabD'),ui.tab==='D');press($('tabT'),ui.tab==='T');$('paneD').hidden=other||ui.tab!=='D';$('paneT').hidden=other||ui.tab!=='T';buildDongs();buildTypes();buildList();}
 function mid(U){return U.t.zone===3?Math.round((U.fl+U.t.f0)/2):Math.max(2,Math.round(U.fl/2));}
 function low(U){return U.t.f0;}   // 필로티(또는 판매시설) 바로 위 첫 세대층
 function setStat(id,txt,cls){var s=$(id);s.className='stat'+(cls?' '+cls:'');s.lastChild.textContent=txt;}
 function hud(){
-  var U=st.u,hide=!U||(st.mode==='over'&&ui.zone!==U.t.zone&&(ui.zone!==0||isM()));$('hud').hidden=hide;if(hide)return;var z3=U.t.zone===3;
+  var U=st.u,hide=!U||(st.mode==='over'&&ui.zone!==U.t.zone);$('hud').hidden=hide;if(hide)return;var z3=U.t.zone===3;
   $('who').innerHTML=z3?'3구역 '+U.t.id+'동 · 전용 '+U.area+'㎡<small>'+U.name+' 세대 · 한 층 '+U.t.units.length+'세대 · 최고 '+U.t.f+'층</small>':U.t.id+'동 '+U.ho+'호<small>'+U.type+' · 전용 '+U.area+'㎡ · '+PY[U.area]+'평형</small>';
   $('fRange').min=low(U);$('fRange').max=U.fl;$('fRange').value=st.f;
   $('fLow').textContent='저층 '+low(U)+'F';$('fMid').textContent='중층 '+mid(U)+'F';$('fHigh').textContent='고층 '+U.fl+'F';
@@ -893,7 +899,7 @@ canvas.addEventListener('pointerup',function(e){var d=drag;drag=null;var wasPinc
 canvas.addEventListener('wheel',function(e){e.preventDefault();zoomBy(e.deltaY>0?1.1:0.9);},{passive:false});
 window.addEventListener('keydown',function(e){if(!st.u||st.mode!=='unit')return;if(e.target&&e.target.tagName==='INPUT')return;if(e.key==='ArrowUp'){setFloor(st.f+1);e.preventDefault();}if(e.key==='ArrowDown'){setFloor(st.f-1);e.preventDefault();}});
 
-(function(){var U=units.filter(function(u){return u.t.id===108&&u.ho===3;})[0];st.u=U;mark(U,true);st.f=mid(U);ui.dong=U.t;ui.area=U.area;render();hud();mode('over');goZone(2);if(isM()){setSheet(false);setTimeout(function(){toast('한 손가락: 둘러보기 · 두 손가락: 확대·축소 · 건물을 누르면 그 세대 창가로',4500);},600);}})();
+(function(){var U=units.filter(function(u){return u.t.id===108&&u.ho===3;})[0];st.u=U;mark(U,true);st.f=mid(U);ui.dong=U.t;ui.area=U.area;ui.zone=0;mode('over');render();hud();if(isM())setSheet(true);})();   // 처음에는 '전체'에서 구역을 고르게 한다. 휴대폰은 구역 버튼이 든 아래 창을 열어 둔다
 window.__f=function(d){return units.filter(function(u){return u.t.id===d;}).map(function(U){return U.ho+'호 '+U.fac.map(function(F){return dirName(F.brg)+Math.round(F.len);}).join('/');}).join('  ');};
 window.__t=function(d,h,f,m){var U=units.filter(function(u){return u.t.id===d&&u.ho===h;})[0];pick(U);if(f)setFloor(f);if(m)mode(m);return U.fac.map(function(F,i){U.cur=i;var r=analyse(U,st.f);U.cur=0;return dirName(F.brg)+':'+r.river+(r.nam?'N':'');}).join(' ');};
 window.__mv=MV;

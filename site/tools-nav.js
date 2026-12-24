@@ -57,3 +57,21 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
   else build();
 })();
+
+// 챗GPT 광고 전환 측정 — 홈페이지(yonseirealty.co.kr)와 같은 OpenAI 픽셀을 도구 화면에도 붙이고,
+// 전화번호(tel:)를 누르면 구글 태그에는 call_click, OpenAI에는 phone_call_click(전환 "홈페이지 전화 클릭")을 보냅니다.
+(function () {
+  if (!window.oaiq) {
+    !function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
+    oaiq("init", { pixelId: "4GU3hbuCPd6cqoAPqzMwnd", debug: true });
+  }
+  if (window.__ystnCallTrack) return;
+  window.__ystnCallTrack = true;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="tel:"]');
+    if (!a) return;
+    var page = (location.pathname.match(/\/apgujeong\/([^\/]*)/) || [])[1] || 'board';
+    if (typeof gtag === 'function') gtag('event', 'call_click', { call_from: 'tool_' + page });
+    oaiq('measure', 'custom', { type: 'custom' }, { custom_event_name: 'phone_call_click' });
+  });
+})();

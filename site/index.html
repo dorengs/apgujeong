@@ -594,6 +594,7 @@ details[open] > .row-sum .chev{transform:rotate(-135deg)}
   /* 구역 → 단지 → 평형 */
   function row(g) {
     var d = el('details', 'row');
+    d.id = 'row-' + g.i;
     d.setAttribute('data-text', (g.unit + ' ' + g.name + ' ' + g.dong + ' ' + g.areas.join(' ')).toLowerCase());
     var s = el('summary', 'row-sum');
 
@@ -769,7 +770,7 @@ details[open] > .row-sum .chev{transform:rotate(-135deg)}
     b.type = 'button';
     b.id = 'tab-' + (z || 'all');
     if (z) b.title = ZONES[z];
-    b.addEventListener('click', function () { location.hash = z ? 'zone-' + z : 'all'; });
+    b.addEventListener('click', function () { var h = '#' + (z ? 'zone-' + z : 'all'); if (window.self !== window.top) location.replace(h); else location.hash = h; });
     tabs.appendChild(b);
     tabNodes.push({ zone: z, node: b });
   });
@@ -798,6 +799,9 @@ details[open] > .row-sum .chev{transform:rotate(-135deg)}
   function readHash() {
     var m = /^#zone-([1-6])$/.exec(location.hash);
     state.zone = m ? +m[1] : 0;
+    /* #row-번호로 들어오면 그 평형의 구역을 고르고 줄을 펼쳐 보여 준다 */
+    var n = /^#row-(\d+)$/.exec(location.hash), g = n && groups[+n[1]];
+    if (g) { state.zone = g.zone; setTimeout(function () { var d = $('row-' + g.i); if (!d) return; d.open = true; var z = $('zones'); d.style.scrollMarginTop = (z ? z.offsetHeight : 0) + 10 + 'px'; d.scrollIntoView({ block: 'start' }); }, 60); }
   }
   window.addEventListener('hashchange', function () { readHash(); apply(); });
   $('q').addEventListener('input', function () { state.q = this.value.trim().toLowerCase(); apply(); });
@@ -806,5 +810,15 @@ details[open] > .row-sum .chev{transform:rotate(-135deg)}
 })();
 </script>
 <script src="https://dorengs.github.io/apgujeong/tools-nav.js" defer></script>
+<script>
+/* 홈페이지 안의 창으로 열렸을 때: 로고·홈페이지 링크를 누르면 창을 닫고 보던 화면으로 돌아간다. 다른 링크는 새 창으로 연다. */
+if (window.self !== window.top) document.head.insertAdjacentHTML('beforeend', '<style>#ystn{display:none}</style>');   // 아래 도구 단추는 창 안에서 숨긴다
+if (window.self !== window.top) document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+  var h = a.getAttribute('href');
+  if (/^https:\/\/yonseirealty\.co\.kr\/?$/.test(h)) { e.preventDefault(); parent.postMessage('ys-close-board', '*'); }
+  else if (/^https?:/.test(h)) { a.target = '_blank'; a.rel = 'noopener'; }
+});
+</script>
 </body>
 </html>

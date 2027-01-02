@@ -262,7 +262,7 @@ td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:now
           <div class="f">
             <label for="realRate">공시가격 현실화율 (종료시점)</label>
             <div class="inp"><input id="realRate" type="number" min="1" max="100" step="1" inputmode="decimal"><span class="unit">%</span></div>
-            <span class="hint">개시시점 가액 = 공시가격 ÷ 종료시점 현실화율 (2021년 시행령 개정). 현재 공동주택 69%. 개시 가액을 직접 아시면 100%로 두세요.</span>
+            <span class="hint">개시시점 가액 = 공시가격 ÷ 종료시점 현실화율 (2021년 시행령 개정). 2027년 현실화율은 동결돼 공동주택 평균 69%, 15억 초과 75.3%입니다. 압구정은 15억 초과 구간이라 75%를 기본으로 넣었습니다. 개시 가액을 직접 아시면 100%로 두세요.</span>
           </div>
           <div class="f">
             <label>계산 결과</label>
@@ -282,7 +282,7 @@ td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:now
           <div class="f">
             <label for="curPrice">현재 1인 평균 시세 <span class="tag" id="tagCur">자동</span></label>
             <div class="inp"><input id="curPrice" type="number" min="0" step="0.5" inputmode="decimal"><span class="unit">억원</span></div>
-            <span class="hint" id="curHint">2026 공시가격 평균 ÷ 현실화율</span>
+            <span class="hint" id="curHint">2026년 공시가격 평균 ÷ 현실화율 (2027년 공시가격은 4월 30일 공시)</span>
           </div>
           <div class="f">
             <label>준공 시 1인 평균 시세</label>
@@ -445,7 +445,8 @@ td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:now
       <li>조합원 수와 조합설립인가일은 서울시 <a href="https://cleanup.seoul.go.kr" target="_blank" rel="noopener">정비사업 정보몽땅</a>의 각 조합 사업개요·추진경과(2026년 11월 조회) 기준입니다. 일반분양 세대는 '분양 세대 − 조합원 수'로 잡은 추정치이며, 1+1 분양이 있으면 더 줄어듭니다.</li>
       <li>재건축부담금은 주택에 대해서만 매깁니다. 상가만 분양받는 상가조합원은 부과 대상이 아니므로, 조합원 수에 상가조합원이 섞여 있다면 주택 조합원 수로 고쳐 넣는 것이 정확합니다.</li>
       <li>실제 조합원별 배분은 조합원별 순이익 비율로 정합니다. '내 가액으로 배분'은 가액 상승분 비율로 근사한 값입니다.</li>
-      <li>2026년 11월 현재 재초환 폐지·완화 법안은 국회에 계류 중이며, 현행법에 따른 부과가 시작됐습니다.</li>
+      <li>공시가격 현실화율 기본값은 75%입니다. 2027년 현실화율 동결로 15억 초과 공동주택은 75.3%가 유지되고, 2026년 압구정 2~5구역 실거래 162건에서 '2026년 공시가격 ÷ 거래가'의 중앙값도 75.8%였습니다(압구정 실거래 전광판 자료, 2027년 1월 2일 계산). 2026년까지는 공동주택 평균인 69%를 기본값으로 썼습니다.</li>
+      <li>2027년 1월 현재 재초환 폐지·완화 법안은 국회에 계류 중이며, 현행법에 따른 부과 절차가 진행되고 있습니다. 2026년 12월 29일에는 정상주택가격상승분을 주택매매가격지수 대신 실거래가격지수로 계산하도록 하는 개정안이 발의됐습니다(통과 전). 통과되면 공제액이 커져 부담금이 줄어듭니다.</li>
     </ul>
   </section>
   <!-- yonsei-brand:bottom:start -->
@@ -475,7 +476,7 @@ td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:now
 const GONGSI = {"z2":[21855,27537,27754,23706,28418,27227,26184,21588,21135,22410,24959,28646,34077,37547,47547,53794,66713,58811,67757,84911,116016],"z3":[46039,59118,58898,50542,59845,55800,55143,45031,44185,46841,52534,58662,67972,77325,99432,111230,132556,121360,127564,153918,212023],"z4":[12644,16399,16005,13433,16438,15572,14975,12385,12255,12534,14480,16488,19344,21612,26821,29279,38321,34586,36464,43677,57624],"z5":[10041,12631,12434,10476,12541,11956,11689,10598,9365,9994,11131,12616,15327,17430,21832,24182,29931,27043,28271,33527,45909]};
 const G_FIRST = 2006, G_LAST = 2026;
 
-const COMMON = {premium:20, normRate:4, realRate:69, salePrice:25, rentPrice:4, extraPct:30, publicDed:0, holdYears:10, senior:false, mode:"eq"};
+const COMMON = {premium:20, normRate:4, realRate:75, salePrice:25, rentPrice:4, extraPct:30, publicDed:0, holdYears:10, senior:false, mode:"eq"};
 const ZONES = {
   z2:{name:"2구역", sub:"신현대 9·11·12차", hh:1924, members:1801, owners:1960, membersNote:"", startDate:"2021-04-12", endDate:"2032-06-30", newUnits:2606, rentUnits:321, saleUnits:484, conCost:27489, builder:"현대건설",
       src:"조합설립인가 2021.4.12 · 조합원 1,801명·토지등소유자 1,960명(정비사업 정보몽땅) · 신축 2,606세대·공공 321(2024 정비계획) · 공사비 2조 7,489억(2026.3 도급계약)"},
@@ -488,7 +489,7 @@ const ZONES = {
   etc:{name:"기타", sub:"직접 입력", members:1000, startDate:"2020-06-01", endDate:"2030-06-30", gongsi:6000, gongsiYear:2020, curPrice:15, saleUnits:200, rentUnits:100, conCost:5000}
 };
 
-const KEY = "rebuild-levy-v2";
+const KEY = "rebuild-levy-v3"; // v3: 현실화율 기본값 69 → 75 (2027.1)
 const ids = ["premium","normRate","startDate","endDate","gongsi","gongsiYear","realRate","members","curPrice","saleUnits","salePrice","rentUnits","rentPrice","conCost","extraPct","publicDed","holdYears","myGongsi","myNew"];
 const $ = id => document.getElementById(id);
 const EOK = 1e8, DAY = 864e5, YEAR = 365.2425*DAY;
@@ -588,7 +589,7 @@ function setZone(z, applyPreset=true){
   const auto = z !== "etc";
   ["gongsi","gongsiYear"].forEach(id => $(id).readOnly = auto);
   ["tagStart","tagGongsi","tagYear","tagMembers","tagCur","tagRent","tagCon"].forEach(id => $(id).hidden = !auto);
-  $("curHint").textContent = auto ? "2026 공시가격 평균 ÷ 현실화율" : "조합원 보유 주택의 현재 평균 시세";
+  $("curHint").textContent = auto ? "2026년 공시가격 평균 ÷ 현실화율 (2027년 공시가격은 4월 30일 공시)" : "조합원 보유 주택의 현재 평균 시세";
   $("myGongsiHint").textContent = auto ? "공시가격 조회 페이지에서 적용 연도의 내 집 값을 확인하세요." : "내 집의 개시시점 공시가격";
   const Z = ZONES[z];
   $("zinfo").innerHTML = auto

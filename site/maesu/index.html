@@ -296,6 +296,8 @@ ol.steps li.alert::before{background:var(--up)}
           <div class="hint" id="status-hint"></div>
         </div>
 
+        <label class="check" id="u40-wrap" hidden><input type="checkbox" id="u40"> 만 40세 미만입니다 — 생애최초 취득세 감면 한도 300만원 (40세 이상은 200만원)</label>
+
         <div class="field">
           <label for="area">어디를 보시나요</label>
           <select id="area">
@@ -320,7 +322,7 @@ ol.steps li.alert::before{background:var(--up)}
               <div class="field"><label for="stress">스트레스 가산</label><div class="unit"><input type="text" id="stress" inputmode="decimal" value="3"><span>%p</span></div></div>
               <div class="field"><label for="yrs">만기</label><div class="unit"><input type="text" id="yrs" inputmode="numeric" value="30"><span>년</span></div></div>
             </div>
-            <p class="hint">연소득을 넣으면 DSR 40%로 대출 한도를 한 번 더 깎습니다. 스트레스 가산은 수도권·규제지역 주담대 하한 3%p를 기본으로 넣었습니다(혼합·주기형 금리는 은행에서 더 낮게 볼 수 있음).</p>
+            <p class="hint">연소득을 넣으면 DSR 40%로 대출 한도를 한 번 더 깎습니다. 성과급 등으로 연소득이 전년보다 20% 넘게 늘었다면 최근 2~3년 평균 소득을 넣어 보세요(1월 25일부터 은행이 평균 소득으로 심사할 예정). 스트레스 가산은 수도권·규제지역 주담대 하한 3%p를 기본으로 넣었습니다(혼합·주기형 금리는 은행에서 더 낮게 볼 수 있음).</p>
             <div class="row3">
               <div class="field"><label for="feeRate">중개보수 요율</label><div class="unit"><input type="text" id="feeRate" inputmode="decimal" placeholder="상한"><span>%</span></div></div>
               <div class="field"><label for="reg">등기·채권·법무사</label><div class="unit"><input type="text" id="reg" inputmode="decimal" value="0.25"><span>%</span></div></div>
@@ -383,10 +385,11 @@ ol.steps li.alert::before{background:var(--up)}
 </div>
 
 <footer class="foot wrap">
-  <h2>계산 기준 (2026년 12월 30일 확인)</h2>
+  <h2>계산 기준 (2027년 1월 2일 확인)</h2>
   <ul>
     <li>주담대 한도: 10·15 대책 — 규제지역 LTV 40%(생애최초 70%), 주택가격별 상한 15억 이하 6억·15~25억 4억·25억 초과 2억. 수도권·규제지역에서 추가 주택 구입용 주담대는 막혀 있어 2주택 이상이 되는 매수는 대출 0으로 계산합니다.</li>
-    <li><b>취득세는 개인 상황(세대 구성, 주택 수 산정, 일시적 2주택 처분 기한, 감면 요건 등)에 따라 달라질 수 있으므로 반드시 세무사와 상담 후 확정하세요.</b> 계산 기준: 1주택·일시적 2주택 6억 이하 1%, 6~9억 구간별 1.01~2.99%, 9억 초과 3%. 조정대상지역 2주택 8%, 3주택 이상 12%. 지방교육세(표준 취득세의 10%, 중과 0.4%)와 85㎡ 초과 농어촌특별세(0.2%, 중과 0.6%·1.0%) 포함. 생애최초는 12억 이하에서 최대 200만원 감면(요건 충족 시).</li>
+    <li>DSR 소득 산정: 2027년 1월 25일부터 바뀔 예정입니다(금융감독원 은행업감독업무시행세칙 개정안, 확정 공고 전). 연소득이 전년보다 20% 넘게 늘었으면 최근 2년 평균을, 30% 넘게 늘었으면 2년 평균과 3년 평균 중 낮은 금액을 소득으로 봅니다. 1월 24일까지 대출을 신청했거나 매매계약을 하고 계약금을 낸 경우는 종전 기준입니다. 이 계산기는 넣은 연소득을 그대로 씁니다.</li>
+    <li><b>취득세는 개인 상황(세대 구성, 주택 수 산정, 일시적 2주택 처분 기한, 감면 요건 등)에 따라 달라질 수 있으므로 반드시 세무사와 상담 후 확정하세요.</b> 계산 기준: 1주택·일시적 2주택 6억 이하 1%, 6~9억 구간별 1.01~2.99%, 9억 초과 3%. 조정대상지역 2주택 8%, 3주택 이상 12%. 지방교육세(표준 취득세의 10%, 중과 0.4%)와 85㎡ 초과 농어촌특별세(0.2%, 중과 0.6%·1.0%) 포함. 생애최초는 12억 이하에서 최대 200만원, 2027년 1월 1일 이후 취득분부터 40세 미만은 최대 300만원 감면(요건 충족 시 · 지방세특례제한법 개정, 2026.12.29 국회 통과).</li>
     <li>중개보수: 서울시 매매 상한요율 — 2~9억 0.4%, 9~12억 0.5%, 12~15억 0.6%, 15억 이상 0.7% (상한 안에서 협의).</li>
     <li>등기·국민주택채권 할인·법무사 비용은 매매가의 약 0.25%로 추정했습니다. 공시가격과 채권 할인율에 따라 달라집니다.</li>
     <li>토지거래허가: 서울 전역 아파트는 2027년 6월 30일까지 다시 지정됐습니다(2026년 12월 24일 공고). 압구정 아파트지구는 별도로 2027년 4월 26일까지 지정돼 있습니다. 그 뒤 연장 여부는 새 공고를 확인하세요.</li>
@@ -445,7 +448,8 @@ function read() {
     inc: num($('inc').value), debt: num($('debt').value),
     rate: num($('rate').value, true), stress: num($('stress').value, true), yrs: Math.max(1, num($('yrs').value) || 30),
     feeRate: $('feeRate').value.trim() === '' ? null : num($('feeRate').value, true),
-    reg: num($('reg').value, true), extra: num($('extra').value), vat: $('vat').checked
+    reg: num($('reg').value, true), extra: num($('extra').value), vat: $('vat').checked,
+    u40: $('u40').checked
   };
 }
 
@@ -458,7 +462,8 @@ function taxOf(P, c) {
   } else {
     rate = P <= 60000 ? 1 : P <= 90000 ? Math.round((P / 10000 * 2 / 3 - 3) * 100) / 100 : 3;
     acq = P * rate / 100; edu = acq * 0.1; farm = c.big ? P * 0.002 : 0;
-    if (c.st === 'first' && P <= 120000) { cut = Math.min(acq, 200); acq -= cut; }
+    /* 생애최초 감면: 12억 이하, 2027.1.1 이후 취득분부터 40세 미만 300만원(그 밖은 200만원) */
+    if (c.st === 'first' && P <= 120000) { cut = Math.min(acq, c.u40 ? 300 : 200); acq -= cut; }
   }
   return { rate, acq, edu, farm, cut, heavy, sum: acq + edu + farm };
 }
@@ -698,6 +703,8 @@ function renderSteps(c, P) {
 function update() {
   const c = read(); lastC = c;
   $('status-hint').textContent = STATUS_HINT[c.st];
+  /* 40세 미만 체크는 감면이 실제로 걸리는 경우(생애 첫 집 · 12억 이하 매매가)에만 보입니다 */
+  $('u40-wrap').hidden = !(c.st === 'first' && S.mode === 'price' && c.price > 0 && c.price <= 120000);
   let p, reach;
   const low = S.mode === 'budget' && c.budget < MIN;
   $('budget-hint').textContent = low ? '40억 이상으로 넣어 주세요. 압구정은 40억부터 계산합니다.' : '압구정은 40억부터 계산합니다.';
@@ -720,7 +727,7 @@ function update() {
   $('dock-k').textContent = S.mode === 'budget' ? '최대 매매가 · 결과 보기 ▴' : '필요한 현금 · 결과 보기 ▴';
   $('dock-v').innerHTML = dv;
   drawChart();
-  try { localStorage.setItem('maesu', JSON.stringify({ m: S.mode, b: $('budget').value, p: $('price').value, st: c.st, a: c.area, l: c.loanOn, g: c.big })); } catch (e) {}
+  try { localStorage.setItem('maesu', JSON.stringify({ m: S.mode, b: $('budget').value, p: $('price').value, st: c.st, a: c.area, l: c.loanOn, g: c.big, u: c.u40 })); } catch (e) {}
 }
 
 function setMode(m) {
@@ -740,7 +747,7 @@ document.querySelectorAll('.presets button').forEach(b => b.addEventListener('cl
 
 try {
   const sv = JSON.parse(localStorage.getItem('maesu') || 'null');
-  if (sv) { $('budget').value = sv.b; $('price').value = sv.p; $('status').value = sv.st; $('area').value = sv.a; $('useLoan').checked = sv.l; $('big').checked = sv.g; S.mode = sv.m === 'price' ? 'price' : 'budget'; }
+  if (sv) { $('budget').value = sv.b; $('price').value = sv.p; $('status').value = sv.st; $('area').value = sv.a; $('useLoan').checked = sv.l; $('big').checked = sv.g; $('u40').checked = !!sv.u; S.mode = sv.m === 'price' ? 'price' : 'budget'; }
 } catch (e) {}
 
 /* 결과 전광판이 화면에 보이면 아래 띠는 숨김 */

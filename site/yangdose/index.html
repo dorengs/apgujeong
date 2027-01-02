@@ -211,8 +211,8 @@ ul.caveats li::marker { color: var(--muted); }
 <div class="wrap">
   <header>
     <h1>주택 양도소득세 계산기</h1>
-    <p>집을 팔 때 내야 할 양도소득세와 지방소득세를 미리 계산합니다. 양도일이 2027년 이후이거나 2026년 5월 10일 이후의 조정지역 다주택 양도면 2026년 12월 국회를 통과한 개정 소득세법 기준으로 계산합니다.</p>
-    <div class="basis"><b>기준</b> 현행 소득세법 · 2026.12.2 국회 본회의를 통과한 개정 소득세법(2027년 이후 양도분)</div>
+    <p>집을 팔 때 내야 할 양도소득세와 지방소득세를 미리 계산합니다. 2027년 1월 1일 시행된 개정 소득세법 기준이며, 2028년·2029년에 팔 때 달라지는 세금도 함께 보여줍니다. 양도일이 2026년이면 그때 규정으로 계산합니다.</p>
+    <div class="basis"><b>기준</b> 2027.1.1 시행 개정 소득세법 (2026.12.22 공포, 법률 제22151호) · 2026년 양도분은 당시 규정</div>
   </header>
 
   <!-- yonsei-brand:top:start -->
@@ -326,7 +326,7 @@ ul.caveats li::marker { color: var(--muted); }
     <h2>언제 파느냐에 따라 달라지는 세금</h2>
     <p class="note" style="margin:0 0 16px">같은 조건에서 양도일만 해마다 같은 날짜로 옮겨 계산했습니다. 보유 기간은 늘어나고, 실거주 기간은 입력값 그대로 둡니다.</p>
     <div class="compare" id="compare"></div>
-    <div class="legend" style="margin-top:14px"><span><i></i>현행법</span><span><i class="p"></i>개정 소득세법 (2027년 이후 양도분)</span></div>
+    <div class="legend" style="margin-top:14px"><span><i></i>2026년까지의 규정</span><span><i class="p"></i>2027년 시행 개정 소득세법 (2028·2029년 단계 적용 포함)</span></div>
   </section>
 
   <section class="ref">
@@ -356,7 +356,7 @@ ul.caveats li::marker { color: var(--muted); }
           </tbody>
         </table>
       </div>
-      <p class="note">* 2026.12.2 국회를 통과한 개정 소득세법. 2년 이상 보유한 주택만 완화되며 장기보유특별공제는 계속 배제됩니다. 2026년 5월 10일~12월 31일 양도분도 2027년 1월 1일 이후 예정·확정신고하면 2027년 세율(+5%p, +10%p)을 적용합니다. 2년 미만 보유 주택은 +20%p·+30%p 중과가 그대로이며, 1년 미만 70%, 2년 미만 60% 세율과 비교해 더 큰 세액을 냅니다.</p>
+      <p class="note">* 2026.12.22 공포된 개정 소득세법(2027.1.1 시행). 2년 이상 보유한 주택만 완화되며 장기보유특별공제는 계속 배제됩니다. 2026년 5월 10일~12월 31일 양도분도 2027년 1월 1일 이후 예정·확정신고하면 2027년 세율(+5%p, +10%p)을 적용합니다. 2년 미만 보유 주택은 +20%p·+30%p 중과가 그대로이며, 1년 미만 70%, 2년 미만 60% 세율과 비교해 더 큰 세액을 냅니다.</p>
     </div>
     <div class="panel">
       <h2>1세대 1주택 장기보유특별공제</h2>
@@ -364,7 +364,7 @@ ul.caveats li::marker { color: var(--muted); }
         <table class="rates">
           <thead><tr><th>양도 시점</th><th>보유공제</th><th>거주공제</th><th>공제 한도</th></tr></thead>
           <tbody>
-            <tr><td class="k">2027년 양도분까지 (현행 유지)</td><td>연 4%, 최대 40%</td><td>연 4%, 최대 40%</td><td>없음</td></tr>
+            <tr><td class="k">2027년 양도분까지 (종전과 같음)</td><td>연 4%, 최대 40%</td><td>연 4%, 최대 40%</td><td>없음</td></tr>
             <tr><td class="k">2028년*</td><td>연 2%, 최대 20%</td><td>연 6%, 최대 60%</td><td>20억원</td></tr>
             <tr><td class="k">2029년 이후*</td><td>폐지</td><td>연 8%, 최대 80%</td><td>10억원</td></tr>
           </tbody>
@@ -374,13 +374,13 @@ ul.caveats li::marker { color: var(--muted); }
         <table class="rates">
           <thead><tr><th>일반 공제 (다주택·비거주 등)</th><th>보유공제</th><th>거주공제</th></tr></thead>
           <tbody>
-            <tr><td class="k">2027년 양도분까지 (현행 유지)</td><td>연 2%, 최대 30%</td><td>–</td></tr>
+            <tr><td class="k">2027년 양도분까지 (종전과 같음)</td><td>연 2%, 최대 30%</td><td>–</td></tr>
             <tr><td class="k">2028년*</td><td>연 1%, 최대 15%</td><td>연 2%, 최대 30%</td></tr>
             <tr><td class="k">2029년 이후*</td><td>폐지</td><td>연 2%, 최대 30%</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note">* 2026.12.2 국회를 통과한 개정 소득세법('장기거주 소득공제', 2028년 1월 1일 이후 양도분부터). 1세대 1주택 공제는 3년 이상 보유하고 2년 이상 거주해야 적용되며, 현행법에서 거주 2년 이상 3년 미만은 8%입니다. 이 요건을 못 채우거나 다주택이면 일반 공제가 적용됩니다. 2028년 일반 공제는 보유공제와 거주공제 중 큰 쪽이고, 2029년부터는 거주 기간만 인정합니다(이 계산기는 거주 2년 이상부터 반영). 공제액 한도(2028년 20억원, 2029년 이후 10억원, 사람별·주택별)는 두 공제 모두에 적용했고, 조정대상지역 중과 대상은 공제가 없습니다.</p>
+      <p class="note">* 2026.12.22 공포된 개정 소득세법('장기거주 소득공제', 2028년 1월 1일 이후 양도분부터). 1세대 1주택 공제는 3년 이상 보유하고 2년 이상 거주해야 적용되며, 2027년 양도분까지는 거주 2년 이상 3년 미만이 8%입니다. 이 요건을 못 채우거나 다주택이면 일반 공제가 적용됩니다. 2028년 일반 공제는 보유공제와 거주공제 중 큰 쪽이고, 2029년부터는 거주 기간만 인정합니다(이 계산기는 거주 2년 이상부터 반영). 공제액 한도(2028년 20억원, 2029년 이후 10억원, 사람별·주택별)는 두 공제 모두에 적용했고, 조정대상지역 중과 대상은 공제가 없습니다.</p>
     </div>
   </section>
 
@@ -411,7 +411,7 @@ ul.caveats li::marker { color: var(--muted); }
   <footer class="ys-notice">
     <b>유의사항 및 면책 고지</b>
     <ol>
-      <li>본 계산기는 현행 소득세법과 2026.12.2 국회 본회의를 통과한 개정 소득세법을 바탕으로 산출한 <b>참고용 추정치</b>이며, 법적 효력이 있는 세액 확정 자료가 아닙니다.</li>
+      <li>본 계산기는 2027년 1월 1일 시행된 개정 소득세법(2026.12.22 공포)을 바탕으로 산출한 <b>참고용 추정치</b>이며, 법적 효력이 있는 세액 확정 자료가 아닙니다.</li>
       <li>실제 세액은 취득·양도 시기의 세부 요건, 세대 구성, 비과세·감면 특례 적용 여부 등에 따라 달라질 수 있으며, 2027년 이후 수치는 시행령 개정과 세부 요건에 따라 달라질 수 있습니다.</li>
       <li>계산 과정에서 시스템(인공지능 포함) 또는 사람에 의한 오류·누락이 발생할 수 있으며, 연세부동산중개법인은 계산 결과의 정확성·완전성·최신성을 보증하지 않습니다.</li>
       <li>매도 등 중요한 의사결정에 활용하실 경우에는 반드시 세무사 등 전문가와 상담하시거나 <a href="https://www.hometax.go.kr" target="_blank" rel="noopener">국세청 홈택스</a>에서 확인하시기 바랍니다.</li>
@@ -502,7 +502,9 @@ function compute(p) {
   const res = Math.min(p.res, hold);   // 거주 기간은 보유 기간까지만 반영
   out.hold = hold; out.reg = reg;
 
-  out.chips.push(reg.proposal ? ["warn", `${reg.year}년 양도 · 개정법 기준`] : ["", reg.key === "grace" ? "2026.5.9 이전 양도 · 현행법 기준" : "현행법 기준"]);
+  out.chips.push(reg.proposal
+    ? (reg.year === 2027 ? ["", "2027년 양도 · 2027년 시행 개정법 기준"] : ["warn", `${reg.year}년 양도 · 개정법 ${reg.year >= 2029 ? "2029년 이후" : "2028년"} 규정`])
+    : ["", reg.key === "grace" ? "2026.5.9 이전 양도 · 당시 규정 기준" : "2026년 규정 기준"]);
 
   const gain = p.sell - p.buy - p.cost;
   out.rows.push(["양도차익", "양도가액 − 취득가액 − 필요경비", gain]);
@@ -593,12 +595,12 @@ function compute(p) {
   out.total = tax + local;
   out.base = base;
   if (heavy && reg.key === "y2026" && hold >= 2) {
-    // 2026년 안에 예정신고하면 일단 현행 중과세율(+20%p/+30%p)로 내고, 2027년 확정신고 때 완화세율로 다시 계산
+    // 2026년 안에 예정신고했다면 당시 중과세율(+20%p/+30%p)로 냈고, 2027년 확정신고 때 완화세율로 다시 계산
     const fullTax = Math.max(0, Math.floor(b.tax + base * (p.houses === 2 ? .20 : .30)));
     const fullTotal = fullTax + Math.floor(fullTax * 0.1);
     out.notes.push(p.dsell >= "2026-11-01"
-      ? `예정신고 기한(양도한 달 말일부터 2개월)이 2027년이라, 2027년 1월 1일 이후에 신고하면 처음부터 위 금액으로 냅니다. 2026년 안에 미리 신고하면 현행 중과세율로 약 ${korean(fullTotal)}이 됩니다.`
-      : `예정신고 기한이 2026년 안이라 우선 현행 중과세율로 약 ${korean(fullTotal)}을 내고, 2027년 5월 확정신고 때 위 금액으로 다시 계산해 정산합니다.`);
+      ? `예정신고 기한(양도한 달 말일부터 2개월)이 2027년이라, 2027년 1월 1일 이후에 신고하면 처음부터 위 금액으로 냅니다. 2026년 안에 이미 신고했다면 당시 중과세율로 약 ${korean(fullTotal)}을 냈을 것이고, 2027년 5월 확정신고 때 위 금액으로 다시 계산해 정산합니다.`
+      : `예정신고 기한이 2026년 안이어서 당시 중과세율로 약 ${korean(fullTotal)}을 냈다면, 2027년 5월 확정신고 때 위 금액으로 다시 계산해 정산합니다.`);
   }
   if (base > 0) out.notes.push(`실효세율은 양도차익 대비 ${(out.total / gain * 100).toFixed(1)}%입니다.`);
   return out;
@@ -676,9 +678,9 @@ function renderCompare(p) {
 }
 
 const SAMPLES = {
-  one:   { sell: 4500000000, buy: 1500000000, cost: 50000000, dbuy: "2012-03-15", dsell: "2026-12-15", res: 12, houses: 1, adj: true, adjbuy: false },
-  two:   { sell: 2200000000, buy: 1200000000, cost: 30000000, dbuy: "2018-06-01", dsell: "2026-12-15", res: 0, houses: 2, adj: true, adjbuy: true },
-  short: { sell: 1800000000, buy: 1600000000, cost: 15000000, dbuy: "2026-02-10", dsell: "2026-12-15", res: 0, houses: 1, adj: true, adjbuy: true }
+  one:   { sell: 4500000000, buy: 1500000000, cost: 50000000, dbuy: "2012-03-15", dsell: "2027-06-15", res: 12, houses: 1, adj: true, adjbuy: false },
+  two:   { sell: 2200000000, buy: 1200000000, cost: 30000000, dbuy: "2018-06-01", dsell: "2027-06-15", res: 0, houses: 2, adj: true, adjbuy: true },
+  short: { sell: 1800000000, buy: 1600000000, cost: 15000000, dbuy: "2026-09-10", dsell: "2027-06-15", res: 0, houses: 1, adj: true, adjbuy: true }
 };
 function load(s) {
   const v = SAMPLES[s];
